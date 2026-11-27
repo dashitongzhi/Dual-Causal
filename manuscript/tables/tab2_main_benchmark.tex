@@ -1,0 +1,67 @@
+\begin{table*}[t]
+\centering
+\caption{Closed-Loop Performance Across Six Real Perturb-seq Screens (Mean $\pm$ Std Over 10 Seeds $\times$ Targets; BH-FDR Wilcoxon vs.\ Dual-Causal)}
+\label{tab:main_benchmark}
+\setlength{\tabcolsep}{3.0pt}
+\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+Cohort & Method & Best Cosine ($\uparrow$) & Top-10 Recall ($\uparrow$) & Cum.\ Regret ($\downarrow$) & Held-Out Pearson $R$ ($\uparrow$) & 95\% CI Cov. \\
+\midrule
+K562-Ess & \textbf{Dual-Causal (Ours)} & \textbf{0.282} $\pm$ 0.064 & \textbf{0.211} $\pm$ 0.211 & 55.07 $\pm$ 11.30 & 0.249 $\pm$ 0.041 & 0.957 \\
+ & scGPT-Adapter & 0.264 $\pm$ 0.067$^{*}$ & 0.159 $\pm$ 0.174 & 54.99 $\pm$ 11.16 & 0.172 $\pm$ 0.040$^{***}$ & 0.878 \\
+ & CPA-Active & 0.260 $\pm$ 0.073$^{*}$ & \underline{0.172} $\pm$ 0.192 & \textbf{54.55} $\pm$ 11.23 & 0.215 $\pm$ 0.043$^{***}$ & 0.935 \\
+ & GEARS-Active & \underline{0.268} $\pm$ 0.083 & 0.156 $\pm$ 0.156 & 55.78 $\pm$ 10.99 & 0.143 $\pm$ 0.028$^{***}$ & 0.830 \\
+ & DCD-FG & 0.249 $\pm$ 0.070$^{**}$ & 0.123 $\pm$ 0.147 & 56.16 $\pm$ 11.33 & 0.155 $\pm$ 0.030$^{***}$ & 0.917 \\
+ & Greedy-Exploit & 0.258 $\pm$ 0.077$^{*}$ & 0.166 $\pm$ 0.182 & \underline{54.79} $\pm$ 11.35 & 0.185 $\pm$ 0.035$^{***}$ & 0.944 \\
+ & Pure-EIG & 0.241 $\pm$ 0.062$^{***}$ & 0.037 $\pm$ 0.048 & 60.13 $\pm$ 9.02$^{***}$ & \textbf{0.299} $\pm$ 0.001 & 0.955 \\
+ & Random & 0.261 $\pm$ 0.066$^{*}$ & 0.100 $\pm$ 0.094 & 59.83 $\pm$ 8.53$^{***}$ & \underline{0.299} $\pm$ 0.005 & 0.968 \\
+\midrule
+RPE1-Ess & \textbf{Dual-Causal (Ours)} & 0.311 $\pm$ 0.093 & 0.116 $\pm$ 0.103 & 62.04 $\pm$ 15.93 & 0.420 $\pm$ 0.026 & 0.950 \\
+ & scGPT-Adapter & \textbf{0.318} $\pm$ 0.097 & \underline{0.139} $\pm$ 0.123 & \underline{60.59} $\pm$ 15.37 & 0.417 $\pm$ 0.070 & 0.902 \\
+ & CPA-Active & 0.313 $\pm$ 0.094 & \textbf{0.164} $\pm$ 0.153 & \textbf{59.92} $\pm$ 15.45 & \textbf{0.460} $\pm$ 0.061 & 0.936 \\
+ & GEARS-Active & \underline{0.316} $\pm$ 0.100 & 0.125 $\pm$ 0.112 & 61.39 $\pm$ 14.82 & 0.370 $\pm$ 0.066$^{***}$ & 0.834 \\
+ & DCD-FG & 0.310 $\pm$ 0.099 & 0.111 $\pm$ 0.112 & 61.42 $\pm$ 17.18 & 0.295 $\pm$ 0.052$^{***}$ & 0.928 \\
+ & Greedy-Exploit & 0.314 $\pm$ 0.089 & 0.134 $\pm$ 0.140 & 61.78 $\pm$ 16.08 & 0.341 $\pm$ 0.082$^{***}$ & 0.928 \\
+ & Pure-EIG & 0.284 $\pm$ 0.100$^{***}$ & 0.075 $\pm$ 0.097 & 66.25 $\pm$ 14.64$^{***}$ & 0.458 $\pm$ 0.001 & 0.944 \\
+ & Random & 0.309 $\pm$ 0.097 & 0.089 $\pm$ 0.097 & 65.88 $\pm$ 16.31$^{***}$ & \underline{0.460} $\pm$ 0.014 & 0.969 \\
+\midrule
+K562-GWPS & \textbf{Dual-Causal (Ours)} & \textbf{0.306} $\pm$ 0.074 & \textbf{0.160} $\pm$ 0.220 & \textbf{123.88} $\pm$ 35.58 & 0.084 $\pm$ 0.019 & 0.981 \\
+ & scGPT-Adapter & 0.284 $\pm$ 0.079$^{**}$ & 0.109 $\pm$ 0.171 & 127.66 $\pm$ 33.83$^{***}$ & 0.062 $\pm$ 0.019$^{***}$ & 0.966 \\
+ & CPA-Active & 0.292 $\pm$ 0.086 & 0.139 $\pm$ 0.210 & \underline{126.66} $\pm$ 35.03$^{***}$ & 0.082 $\pm$ 0.019 & 0.977 \\
+ & GEARS-Active & \underline{0.301} $\pm$ 0.093 & 0.126 $\pm$ 0.182 & 128.58 $\pm$ 34.14$^{***}$ & 0.047 $\pm$ 0.017$^{***}$ & 0.955 \\
+ & DCD-FG & 0.298 $\pm$ 0.093 & 0.141 $\pm$ 0.206 & 128.28 $\pm$ 34.24$^{***}$ & 0.044 $\pm$ 0.015$^{***}$ & 0.957 \\
+ & Greedy-Exploit & 0.298 $\pm$ 0.090 & \underline{0.150} $\pm$ 0.210 & 127.67 $\pm$ 34.84$^{***}$ & 0.052 $\pm$ 0.017$^{***}$ & 0.971 \\
+ & Pure-EIG & 0.249 $\pm$ 0.065$^{***}$ & 0.000 $\pm$ 0.000 & 136.50 $\pm$ 31.66$^{***}$ & \textbf{0.112} $\pm$ 0.001 & 0.977 \\
+ & Random & 0.278 $\pm$ 0.086$^{***}$ & 0.037 $\pm$ 0.080 & 136.71 $\pm$ 32.79$^{***}$ & \underline{0.100} $\pm$ 0.005 & 0.976 \\
+\midrule
+Norman-Combo & \textbf{Dual-Causal (Ours)} & 0.240 $\pm$ 0.144 & 0.668 $\pm$ 0.283 & 13.21 $\pm$ 5.27 & 0.685 $\pm$ 0.039 & 0.973 \\
+ & scGPT-Adapter & 0.239 $\pm$ 0.142 & 0.651 $\pm$ 0.263 & 13.27 $\pm$ 5.32 & 0.709 $\pm$ 0.039 & 0.961 \\
+ & CPA-Active & 0.236 $\pm$ 0.151 & 0.578 $\pm$ 0.261 & 13.50 $\pm$ 5.42$^{***}$ & \underline{0.711} $\pm$ 0.041 & 0.961 \\
+ & GEARS-Active & \textbf{0.240} $\pm$ 0.143 & 0.640 $\pm$ 0.304 & 13.15 $\pm$ 5.20 & \textbf{0.722} $\pm$ 0.033 & 0.963 \\
+ & DCD-FG & 0.235 $\pm$ 0.155 & \textbf{0.716} $\pm$ 0.215 & \textbf{12.54} $\pm$ 5.49 & 0.688 $\pm$ 0.042 & 0.956 \\
+ & Greedy-Exploit & 0.234 $\pm$ 0.154 & \underline{0.701} $\pm$ 0.273 & \underline{12.79} $\pm$ 5.39 & 0.680 $\pm$ 0.048 & 0.975 \\
+ & Pure-EIG & 0.240 $\pm$ 0.141 & 0.637 $\pm$ 0.328 & 13.96 $\pm$ 4.91$^{***}$ & 0.622 $\pm$ 0.001$^{***}$ & 0.956 \\
+ & Random & \underline{0.240} $\pm$ 0.148 & 0.476 $\pm$ 0.143 & 13.81 $\pm$ 5.54$^{***}$ & 0.569 $\pm$ 0.018$^{***}$ & 0.934 \\
+\midrule
+Jurkat-Ess & \textbf{Dual-Causal (Ours)} & \textbf{0.256} $\pm$ 0.090 & \textbf{0.096} $\pm$ 0.117 & \underline{58.89} $\pm$ 8.69 & 0.172 $\pm$ 0.020 & 0.965 \\
+ & scGPT-Adapter & 0.240 $\pm$ 0.076 & 0.083 $\pm$ 0.089 & 59.32 $\pm$ 8.61 & 0.110 $\pm$ 0.023$^{***}$ & 0.879 \\
+ & CPA-Active & 0.238 $\pm$ 0.073 & 0.081 $\pm$ 0.084 & \textbf{58.15} $\pm$ 8.51 & 0.145 $\pm$ 0.032$^{***}$ & 0.930 \\
+ & GEARS-Active & 0.240 $\pm$ 0.071 & \underline{0.091} $\pm$ 0.098 & 59.97 $\pm$ 8.81$^{**}$ & 0.103 $\pm$ 0.018$^{***}$ & 0.837 \\
+ & DCD-FG & 0.238 $\pm$ 0.081 & 0.079 $\pm$ 0.100 & 61.23 $\pm$ 9.68$^{***}$ & 0.106 $\pm$ 0.026$^{***}$ & 0.943 \\
+ & Greedy-Exploit & \underline{0.246} $\pm$ 0.090 & 0.084 $\pm$ 0.095 & 60.38 $\pm$ 9.29$^{***}$ & 0.118 $\pm$ 0.031$^{***}$ & 0.943 \\
+ & Pure-EIG & 0.229 $\pm$ 0.066$^{***}$ & 0.050 $\pm$ 0.071 & 63.37 $\pm$ 10.20$^{***}$ & \underline{0.195} $\pm$ 0.003 & 0.961 \\
+ & Random & 0.234 $\pm$ 0.075 & 0.061 $\pm$ 0.075 & 62.78 $\pm$ 9.55$^{***}$ & \textbf{0.199} $\pm$ 0.006 & 0.972 \\
+\midrule
+HepG2-Ess & \textbf{Dual-Causal (Ours)} & \textbf{0.256} $\pm$ 0.148 & \textbf{0.233} $\pm$ 0.228 & \textbf{50.41} $\pm$ 14.85 & 0.379 $\pm$ 0.044 & 0.960 \\
+ & scGPT-Adapter & 0.247 $\pm$ 0.142$^{*}$ & \underline{0.144} $\pm$ 0.154 & 53.29 $\pm$ 15.94$^{***}$ & 0.266 $\pm$ 0.067$^{***}$ & 0.855 \\
+ & CPA-Active & 0.241 $\pm$ 0.144$^{**}$ & 0.139 $\pm$ 0.182 & \underline{52.61} $\pm$ 15.91$^{***}$ & 0.320 $\pm$ 0.083$^{***}$ & 0.916 \\
+ & GEARS-Active & 0.249 $\pm$ 0.139$^{*}$ & 0.130 $\pm$ 0.126 & 54.36 $\pm$ 15.63$^{***}$ & 0.257 $\pm$ 0.067$^{***}$ & 0.823 \\
+ & DCD-FG & 0.239 $\pm$ 0.146$^{**}$ & 0.113 $\pm$ 0.138 & 54.17 $\pm$ 13.87$^{***}$ & 0.222 $\pm$ 0.065$^{***}$ & 0.941 \\
+ & Greedy-Exploit & 0.235 $\pm$ 0.148$^{***}$ & 0.115 $\pm$ 0.138 & 53.46 $\pm$ 14.05$^{***}$ & 0.282 $\pm$ 0.107$^{***}$ & 0.937 \\
+ & Pure-EIG & 0.244 $\pm$ 0.154$^{***}$ & 0.113 $\pm$ 0.162 & 58.70 $\pm$ 16.61$^{***}$ & \textbf{0.414} $\pm$ 0.001 & 0.966 \\
+ & Random & \underline{0.249} $\pm$ 0.137 & 0.085 $\pm$ 0.084 & 58.75 $\pm$ 15.83$^{***}$ & \underline{0.407} $\pm$ 0.013 & 0.964 \\
+\bottomrule
+\multicolumn{7}{l}{\tiny Note: $^{***}\,q<0.001$, $^{**}\,q<0.01$, $^{*}\,q<0.05$ (paired one-sided Wilcoxon vs.\ Dual-Causal with Benjamini--Hochberg FDR). Bold best, underlined second-best.}
+\end{tabular}
+\end{table*}

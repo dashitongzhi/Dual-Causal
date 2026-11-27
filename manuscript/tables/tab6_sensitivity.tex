@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity to Exploration Weight $\lambda_0$ and Iso-Budget Acquisition Schedule $(T, B)$ (10 Seeds $\times$ 8 Targets)}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{2.2pt}
+\scriptsize
+\begin{tabular}{llcccc}
+\toprule
+Cohort & Setting & Cos ($\uparrow$) & Top-10 & Regret ($\downarrow$) & Pear.\ $R$ \\
+\midrule
+K562-GWPS & $\lambda_0=0.00$ & 0.305 & 0.124 & 130.14 & 0.056 \\
+ & $\lambda_0=0.12$ & 0.314 & 0.174 & 124.62 & 0.074 \\
+ & $\lambda_0=0.28$ & 0.310 & 0.161 & 124.19 & 0.079 \\
+ & $\lambda_0=0.48$ & 0.306 & 0.160 & 123.88 & 0.084 \\
+ & $\lambda_0=0.68$ & 0.309 & 0.159 & 124.19 & 0.088 \\
+ & $\lambda_0=0.90$ & 0.303 & 0.149 & 125.01 & 0.093 \\
+ & $T=48,B=8$ & 0.313 & 0.177 & \textbf{123.59} & 0.084 \\
+ & $T=24,B=16$ & 0.318 & 0.189 & 123.60 & 0.084 \\
+ & $T=12,B=32$ & 0.306 & 0.160 & 123.88 & 0.084 \\
+ & $T=6,B=64$ & 0.312 & 0.154 & 124.44 & 0.088 \\
+\midrule
+RPE1-Ess & $\lambda_0=0.00$ & 0.311 & 0.105 & 62.87 & 0.319 \\
+ & $\lambda_0=0.12$ & 0.309 & 0.124 & 62.44 & 0.390 \\
+ & $\lambda_0=0.28$ & 0.310 & 0.123 & 62.13 & 0.417 \\
+ & $\lambda_0=0.48$ & 0.311 & 0.116 & 62.04 & 0.420 \\
+ & $\lambda_0=0.68$ & 0.314 & 0.109 & 62.53 & 0.416 \\
+ & $\lambda_0=0.90$ & 0.313 & 0.111 & 62.78 & 0.422 \\
+ & $T=24,B=8$ & 0.304 & 0.117 & 61.86 & 0.418 \\
+ & $T=12,B=16$ & 0.311 & 0.116 & 62.04 & 0.420 \\
+ & $T=6,B=32$ & 0.317 & 0.164 & \textbf{61.42} & 0.442 \\
+ & $T=3,B=64$ & 0.305 & 0.123 & 62.91 & 0.457 \\
+\bottomrule
+\end{tabular}
+\end{table}

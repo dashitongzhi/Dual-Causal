@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+.venv/
+venv/
+
+# Downloaded public Perturb-seq raw archives (auto-fetched on reproduction)
+data/
+
+# Intermediate Colab shard / partial checkpoints (assembled into results/dual_causal_master_results.json)
+results/shard_*.json
+results/checkpoint_*.json
+results/partial_*.json
+
+# LaTeX build intermediates (keep main.tex, references.bib, main.pdf, main.log, figures/, tables/)
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.png
+*.png

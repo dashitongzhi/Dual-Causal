@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Representative Causal Regulators Discovered Online by Dual-Causal (Seed 1, Unseen Targets, Zero Leakage)}
+\label{tab:case_studies}
+\setlength{\tabcolsep}{4.2pt}
+\scriptsize
+\begin{tabular}{lllcc}
+\toprule
+Cohort & Target Program & Top-3 Online-Discovered Regulators & Best Cosine & Oracle Cosine \\
+\midrule
+K562-Ess & TNFa / NF-kB Axis & VPS28, TSG101, UBAP1 & 0.463 & 0.463 \\
+K562-Ess & IFN-Alpha Up / MYC Down & BCR, XPO1, MRPS11 & 0.373 & 0.374 \\
+RPE1-Ess & TNFa / NF-kB Axis & PABPC1, RPL12, UBC & 0.448 & 0.523 \\
+RPE1-Ess & p53 Activation / E2F Arrest & UTP3, NOL7, POP5 & 0.433 & 0.449 \\
+K562-GWPS & IFN-Alpha Up / MYC Down & MRPL27, GFM1, ERCC2 & 0.399 & 0.442 \\
+K562-GWPS & p53 Activation / E2F Arrest & XPO1, GADD45GIP1, HSPA9 & 0.351 & 0.351 \\
+Norman-Combo & IFN-Alpha Up / MYC Down & FOXA1+HOXB9, FOXA3+FOXF1, CBFA2T3+POU3F2 & 0.520 & 0.523 \\
+Norman-Combo & p53 Activation / E2F Arrest & RHOXF2BB+ZBTB25, CEBPB+JUN, PLK4+STIL & 0.405 & 0.452 \\
+Jurkat-Ess & IFN-Alpha Up / MYC Down & XRCC5, SMC1A, EIF3A & 0.398 & 0.398 \\
+Jurkat-Ess & OXPHOS Shift & PPIA, AURKA, PPP2CB & 0.369 & 0.369 \\
+HepG2-Ess & p53 Activation / E2F Arrest & RPL18A, RPL12, PES1 & 0.585 & 0.585 \\
+HepG2-Ess & IFN-Alpha Up / MYC Down & MCM6, XPO1, PCNA & 0.346 & 0.346 \\
+\bottomrule
+\end{tabular}
+\end{table*}

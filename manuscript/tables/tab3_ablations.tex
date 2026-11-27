@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\caption{Component Ablation Study Across Genome-Wide and Essential Perturb-seq Cohorts (10 Seeds $\times$ 8 Targets)}
+\label{tab:ablations}
+\setlength{\tabcolsep}{1.5pt}
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Cohort & Variant & Cos ($\uparrow$) & Top-10 & Regret ($\downarrow$) & Pear.\ $R$ \\
+\midrule
+K562-GWPS & \textbf{Full Dual-Causal} & 0.306 $\pm$ 0.074 & 0.160 & 123.88 $\pm$ 35.58 & 0.084 \\
+ & Fixed $\lambda_t$ & 0.311 $\pm$ 0.073 & \textbf{0.174} & 123.92 $\pm$ 35.34 & 0.087 \\
+ & No Submod. & 0.306 $\pm$ 0.080 & 0.128 & 130.26 $\pm$ 33.49$^{***}$ & \textbf{0.093} \\
+ & DAG-Only ($M_{\mathrm{tril}}$) & \textbf{0.315} $\pm$ 0.085 & 0.168 & \textbf{123.88} $\pm$ 35.63 & 0.083 \\
+ & No Cyclic ($W=0$) & 0.306 $\pm$ 0.069 & 0.158 & 124.01 $\pm$ 35.54 & 0.083 \\
+ & No EIG ($I=0$) & 0.309 $\pm$ 0.070 & 0.150 & 128.90 $\pm$ 35.28$^{***}$ & 0.058$^{***}$ \\
+\midrule
+RPE1-Ess & \textbf{Full Dual-Causal} & 0.311 $\pm$ 0.093 & \textbf{0.116} & \textbf{62.04} $\pm$ 15.93 & 0.420 \\
+ & Fixed $\lambda_t$ & \textbf{0.319} $\pm$ 0.089 & 0.115 & 62.21 $\pm$ 15.56 & 0.417 \\
+ & No Submod. & 0.307 $\pm$ 0.089 & 0.110 & 63.94 $\pm$ 15.86$^{***}$ & \textbf{0.428} \\
+ & DAG-Only ($M_{\mathrm{tril}}$) & 0.307 $\pm$ 0.094 & 0.111 & 62.20 $\pm$ 15.83 & 0.426 \\
+ & No Cyclic ($W=0$) & 0.307 $\pm$ 0.098 & 0.111 & 62.18 $\pm$ 15.85 & 0.423 \\
+ & No EIG ($I=0$) & 0.311 $\pm$ 0.095 & 0.110 & 62.73 $\pm$ 16.20$^{*}$ & 0.309$^{***}$ \\
+\midrule
+Jurkat-Ess & \textbf{Full Dual-Causal} & 0.256 $\pm$ 0.090 & 0.096 & 58.89 $\pm$ 8.69 & 0.172 \\
+ & Fixed $\lambda_t$ & 0.258 $\pm$ 0.092 & 0.102 & 58.75 $\pm$ 8.69 & 0.174 \\
+ & No Submod. & \textbf{0.261} $\pm$ 0.098 & \textbf{0.119} & 60.60 $\pm$ 9.15$^{***}$ & \textbf{0.179} \\
+ & DAG-Only ($M_{\mathrm{tril}}$) & 0.260 $\pm$ 0.093 & 0.115 & 58.48 $\pm$ 8.56 & 0.172 \\
+ & No Cyclic ($W=0$) & 0.259 $\pm$ 0.092 & 0.105 & \textbf{58.44} $\pm$ 8.53 & 0.168$^{*}$ \\
+ & No EIG ($I=0$) & 0.248 $\pm$ 0.088 & 0.109 & 60.63 $\pm$ 9.28$^{***}$ & 0.127$^{***}$ \\
+\bottomrule
+\multicolumn{6}{l}{\tiny Note: $^{***}\,q<0.001$, $^{**}\,q<0.01$, $^{*}\,q<0.05$ (paired one-sided Wilcoxon vs.\ Dual-Causal, BH-FDR). Bold indicates best per cohort.}
+\end{tabular}%
+}
+\end{table}
