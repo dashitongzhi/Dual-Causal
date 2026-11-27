@@ -48,27 +48,32 @@ $$F_t(S) = \sum_{i \in S} u_{\mathrm{ctrl}}(i) + \lambda_t \cdot \frac{1}{2}\ln\
 
 ---
 
-## 三、 四大理论定理脉络总览（详见主稿 Appendix A）
+## 三、 理论证明体系总览（1 个命题 + 4 大定理 + 1 条注记，详见 Appendix A）
 
-| 定理 | 核心内容与技术工具 | 物理/控制含义 |
+| 结论 | 核心内容与技术工具 | 物理/控制含义 |
 |---|---|---|
-| **Theorem 1** | $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$；$\mathrm{tr}(V_t^{-1}) \le r/(p_0 + c_1 tB)$，$\lambda_t = O(t^{-0.18})$；算子误差 $O(\frac{\sigma_0}{(1-\rho_{\max})\sqrt{\lambda_{\min}(V_t)}}\sqrt{rd+\ln\frac{1}{\delta}})$ + Cross-fitting $O_p((tB)^{-1/2})$ | 谱约束保证循环反馈有界稳定；算子辨识误差按 $O(t^{-1/2})$ 严格收敛 |
-| **Theorem 2** | $u_{\mathrm{ctrl}} \ge 0$ 与高斯互信息单调次模性（“Information never hurts”）+ Nemhauser–Wolsey $F_t(S_t) \ge (1 - 1/e) F_t(S^\star)$；复杂性降至 $O(BNr + Br^2)$ | 单批 $B$ 个候选去重且高效覆盖全局最优批的 $63.2\%$ 以上 |
-| **Theorem 3** | 通过剩余候选池 $\mathcal{U}_t$ 鸽巢原理双射 $\pi_t$ 与 $\ln(1+x)\le x$ + 批内 Elliptical Potential Lemma，得出 $R_T = O(\frac{1}{c_0}\sqrt{rdBT\ln T} + \lambda_0 r \ln(TB)) = \tilde{O}(\sqrt{T})$ | 平均每轮方向后悔趋于零，EIG 探索代价仅占对数阶 |
+| **Proposition 1** | 交错 4 折交叉拟合 2SLS 在零泄露先验下满足条件正交 $\mathbb{E}[U_{k,i}^\top \varepsilon_i \mid D_t \setminus D_{t,f(i)}, P_k]=0$（至 $O_p(n_t^{-1/2})$），消除循环 OLS 联立偏误；弱工具时岭阻尼 $\gamma_t$ 界定 $\|\hat{M}_t\|_2 \le (2\sqrt{\gamma_t})^{-1}\|R_k\|_2$ 防止方差爆炸 | 严格解释为什么在存在未测潜混淆 $\Xi$ 与弱工具条件下，2SLS 仍能稳定估计闭环反馈并保持预解式良态 |
+| **Theorem 1** | $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$；$\mathrm{tr}(V_t^{-1}) \le r/(p_0 + c_1 tB)$，$\lambda_t = O(t^{-0.18})$；用特征基 $U_d$ 与广义特征向量 $S_r$（**无需可交换假设**）与 AM--GM 界定后验-$t$ EB 收缩漂移，得算子误差 $O(\frac{\sigma_0}{(1-\rho_{\max})^2\sqrt{\lambda_{\min}(V_t)}}\sqrt{rd+d\ln\frac{d}{\delta}})$ + Cross-fitting $O_p((1-\rho_{\max})^{-2}(tB)^{-1/2})$ | 谱约束保证循环反馈有界稳定；算子辨识误差按 $O(t^{-1/2})$ 严格收敛 |
+| **Theorem 2** | $u_{\mathrm{ctrl}} \ge 0$ 与高斯互信息单调次模性（“Information never hurts”）+ Nemhauser–Wolsey $F_t(S_t) \ge (1 - e^{-1}) F_t(S^\star)$；复杂性降至 $O(BNr + Br^2)$ | 单批 $B$ 个候选去重且高效覆盖全局最优批的 $63.2\%$ 以上 |
+| **Theorem 3** | 通过剩余候选池 $\mathcal{U}_t$ 与无放回前 $TB$ 集合 $S_{\mathrm{top}}$ 鸽巢双射 + $\mathrm{tr}(A^{-1}(A-B)) \le \ln\det(AB^{-1})$ 得出 $V_t^{-1} \preceq \kappa_B V_{t+1}^{-1}$ 批内 Elliptical Potential 引理，证明 $\max(R_T, R_T^{\mathrm{nr}}) = O(\frac{1}{c_0}\sqrt{\kappa_B rdBT\ln T} + \lambda_0 \kappa_B r \ln(TB)) = \tilde{O}(\sqrt{T})$ | 同时刻画单轮最优与全局无放回最优方向后悔的 $\tilde{O}(\sqrt{T})$ 次线性收敛 |
+| **Remark 1** | 证明有限池经验静态天花板后悔 $R_T^{\mathrm{static}}$ 与全局无放回后悔 $R_T^{\mathrm{nr}}$ 之差等于与策略无关常数 $\sum_{m=1}^{TB}(J_{(1)}^\star - J_{(m)}^\star)$ | 解释为什么实验表中成对排序恒等、而每查询后悔 $R_T^{\mathrm{nr}}/(TB)$ 随 $T$ 严格下降 |
 | **Theorem 4** | 跨细胞系经验贝叶斯偏差–方差分解（Eq. 19）：方差随 $(V_t^{\mathrm{tr}})^{-1} \preceq V_t^{-1}$ 严格收缩，偏差项受共享基因重布线距离 $\Delta_{\mathrm{rew}}^2 = \|\bar{\Theta}_{\mathrm{tgt}} - \bar{\Theta}_{\mathrm{src}}\|_F^2$ 控制 | 重布线越小冷启动越强；重布线过大时由 $\kappa_t = O(t^{-2})$ 与 $\hat{\beta}_{\mathrm{tr}}$ 自动衰减退火 |
 
 ---
 
-## 四、 最新 NVIDIA A100 10 种子实测核心结论
+## 四、 最新 NVIDIA A100 与受控循环 SCM 压力测试结论
 
 1. **6 队列主基准**：
    - **`K562-GWPS` (1,989,649 细胞, $N=9{,}866$)**: **包揽三项核心第一**——Best Cosine **`0.306 ± 0.074`**、Top-10 Recall **`0.160`**、最低后悔 **`123.88 ± 35.58`**（相对 Random `136.71` 降 **`9.39%`**），对全部 7 个基线 BH-FDR **$q \le 1.44\times 10^{-4}$**（vs Random/Pure-EIG `2.81e-14`、GEARS `8.49e-9`、Greedy `4.59e-7`、DCD-FG `2.09e-6`、CPA/scGPT `1.44e-4`）。
    - **`HepG2-Ess` (144,619 细胞, $N=2{,}393$)**: 再度包揽 **Best Cosine `0.256`、Top-10 Recall `0.233`（领先第二名 scGPT `0.144` 高达 `+61.8%`）、最低后悔 `50.41 ± 14.85`（降幅 `14.19%`）**，对全部 7 个基线 **$q \le 4.22\times 10^{-4}$**，且样本外 $R=0.379$ 横扫全部 5 个非随机基线（$q \le 1.46\times 10^{-10}$）。
    - **帕累托领先与必需基因筛查**：跨 6 队列平均后悔降幅 **`7.98%`** 位居全部 8 方法第 1；在 `K562-Ess`（Cos `0.282`, Recall `0.211`, $R=0.249$）与 `Jurkat-Ess`（Cos `0.256`, Recall `0.096`, $R=0.172$）占据 Best Cos、Recall 与因果预测第一及后悔次席（`55.07`/`58.89` vs CPA `54.55`/`58.15`）；95% 区间覆盖保持在 **`0.950–0.981`**。
 2. **消融、凸 U 型敏感性与基因对齐迁移**：
-   - 去掉 EIG 或次模多样性均引起统计显著后悔恶化（$q \le 2.17\times 10^{-2}$ / $3.76\times 10^{-7}$）；$\lambda_0 \in \{0.00, 0.12, 0.28, 0.48, 0.68, 0.90\}$ 在 `K562-GWPS`（`130.14 -> 124.62 -> 124.19 -> 123.88 -> 124.19 -> 125.01`）与 `RPE1-Ess`（`62.87 -> 62.44 -> 62.13 -> 62.04 -> 62.53 -> 62.78`）呈现以默认 **`0.48` 为精确最小值的凸 U 型前沿**。
+   - 去掉 EIG 或次模多样性均引起统计显著后悔恶化（$q \le 2.17\times 10^{-2}$ / $3.76\times 10^{-7}$）；$\lambda_0 \in \{0.00, 0.12, 0.28, 0.48, 0.68, 0.90\}$ 在 `K562-GWPS`（`130.14 -> 124.62 -> 124.19 -> 123.88 -> 124.19 -> 125.01`）与 `RPE1-Ess`（`62.87 -> 62.44 -> 62.13 -> 62.04 -> 62.53 -> 62.78`）呈现以默认 **`0.48` 为精确最小值的凸 U 型前沿**（Fig. 4(c) / Fig. 7(c)）。
    - 跨细胞系迁移呈现完美 Theorem 4 单调性：`RPE1-Ess`（$\Delta_{\mathrm{rew}}=1.002 \to$ Rd-1 **`+16.6%`**, Top-10 **`+50.9%`** `0.116->0.175`, regret `62.04->61.64`）$>$ `Jurkat-Ess`（`1.158 \to` Rd-1 **`+11.3%`**, regret `58.89->58.64`）$>$ `HepG2-Ess`（`1.225 \to` $R$ `0.379->0.390`, drag 仅 `+0.33`）。
-3. **独占 `0%`-idle A100 扩展性与无泄露生物发现**：$N=500 \to 9{,}866$ 单轮耗时稳定在 **`64.05 -> 57.49 -> 60.97 ms`**，峰值显存仅 **`47.32 MB`**（较 `scGPT-Adapter` 提速 **`4.03×`**、省显存 **`17.86×`**；较 `GEARS` 提速 **`3.00×`**、较 `CPA` 提速 **`1.62×`**）。无泄露精确重现 `RPL18A (0.585)`、`MCM6 (0.346)`、`XPO1 (0.351)`、`VPS28 (0.463)`、`XRCC5 (0.398)`、`PPIA (0.369)` 与 `FOXA1+HOXB9 (0.520 vs 0.523)`。
+3. **受控循环 SCM 压力验证（`src/run_theory_stress_check.py`, 10 种子 CPU, Fig. 6(d)）**：
+   - 在已知真值 $(W^\star, B^\star)$ 与未测潜混淆 $\sigma_\xi \in [0.25, 1.00]$ 下，4 折交叉拟合 2SLS 将直连因果矩阵相对误差 $\|\hat{B}_T - B^\star\|_F/\|B^\star\|_F$ 较混淆 OLS 降低 **`12.9%–20.3%`**（如 $\sigma_\xi=0.25$: `0.556 vs. 0.698`, $p=9.77\times 10^{-4}$），且在反事实顶Hub夹持 $\mathrm{do}(y_S=0)$ 误差上同步优于混淆 OLS（$p \le 1.37\times 10^{-2}$ for $\sigma_\xi \le 0.75$）与无环 `DCD-FG`（全 $\sigma_\xi$, $p \le 1.37\times 10^{-2}$）。
+   - 弱工具条件下（$\kappa_{\mathrm{inst}}=0.10, \sigma_\xi=0.35$），岭阻尼与折外门控使 $W_T$ 相对误差较无正则 2SLS 降低 **`-26.7%`**（$p=9.77\times 10^{-4}$）；随轮次从 $T=4 \to 24$（$B=8$），每查询无放回后悔 $R_T^{\mathrm{nr}}/(TB)$ 单调下降 **`-45.0%`**（`0.3011 -> 0.1655`）。
+4. **独占 `0%`-idle A100 扩展性与无泄露生物发现**：$N=500 \to 9{,}866$ 单轮耗时稳定在 **`64.05 -> 57.49 -> 60.97 ms`**，峰值显存仅 **`47.32 MB`**（较 `scGPT-Adapter` 提速 **`4.03×`**、省显存 **`17.86×`**；较 `GEARS` 提速 **`3.00×`**、较 `CPA` 提速 **`1.62×`**）。无泄露精确重现 `RPL18A (0.585)`、`MCM6 (0.346)`、`XPO1 (0.351)`、`VPS28 (0.463)`、`XRCC5 (0.398)`、`PPIA (0.369)` 与 `FOXA1+HOXB9 (0.520 vs 0.523)`。
 
 ---
 

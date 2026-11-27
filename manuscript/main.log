@@ -1,7 +1,13 @@
 **
 (main.tex
 LaTeX2e <2021-11-15> patch level 1
-L3 programming layer <2022-02-24> (IEEEtran.cls
+L3 programming layer <2022-02-24> (fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 11
+2.
+ (t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)) (IEEEtran.cls
 Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 -- See the "IEEEtran_HOWTO" manual for usage information.
 -- http://www.michaelshell.org/tex/ieeetran/
@@ -12,13 +18,11 @@ Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 \@IEEEtrantmpcountB=\count182
 \@IEEEtrantmpcountC=\count183
 \@IEEEtrantmptoksA=\toks16
-LaTeX Font Info:    Trying to load font information for TU+ptm on input line 50
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 50
 3.
-LaTeX Font Info:    No file TUptm.fd. on input line 503.
-
-LaTeX Font Warning: Font shape `TU/ptm/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 503.
-
+(t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+)
 -- Using 8.5in x 11in (letter) paper.
 -- Using DVI output.
 \@IEEEnormalsizeunitybaselineskip=\dimen141
@@ -26,18 +30,46 @@ LaTeX Font Warning: Font shape `TU/ptm/m/n' undefined
 \CLASSINFOnormalsizebaselineskip=\dimen142
 \CLASSINFOnormalsizeunitybaselineskip=\dimen143
 \IEEEnormaljot=\dimen144
-
-LaTeX Font Warning: Font shape `TU/ptm/bx/n' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 1090.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/m/it' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 1090.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/bx/it' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1090.
-
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `T1/ptm/b/it' tried instead on input line 1090.
 \IEEEquantizedlength=\dimen145
 \IEEEquantizedlengthdiff=\dimen146
 \IEEEquantizedtextheightdiff=\dimen147
@@ -72,13 +104,7 @@ LaTeX Font Warning: Font shape `TU/ptm/bx/it' undefined
 \IEEEPARstartletwidth=\dimen161
 \c@IEEEbiography=\count195
 \@IEEEtranrubishbin=\box51
-) (fontenc.sty
-Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
-2.
- (t1ptm.fd
-File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
-)) (inconsolata.sty
+) (inconsolata.sty
 Package: inconsolata 2019/05/17 v1.12
 
 `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
@@ -295,38 +321,38 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 33.
-LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 3
-3.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
+LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 4
+1.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 33.
-LaTeX Font Info:    ... okay on input line 33.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
 
 -- Lines per column: 58 (exact).
 (upquote.sty
 Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
 tim
 )
-LaTeX Info: Redefining \microtypecontext on input line 33.
-Package microtype Info: Applying patch `item' on input line 33.
-Package microtype Info: Applying patch `toc' on input line 33.
-Package microtype Info: Applying patch `eqnum' on input line 33.
-Package microtype Info: Applying patch `footnote' on input line 33.
+LaTeX Info: Redefining \microtypecontext on input line 41.
+Package microtype Info: Applying patch `item' on input line 41.
+Package microtype Info: Applying patch `toc' on input line 41.
+Package microtype Info: Applying patch `eqnum' on input line 41.
+Package microtype Info: Applying patch `footnote' on input line 41.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -334,182 +360,146 @@ Package microtype Info: No adjustment of spacing.
 Package microtype Info: No adjustment of kerning.
  (mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
-)
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 46
-.
- (t1zi4.fd
-File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
-)
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 6.88pt on input line 46.
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `zi4' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-
-Underfull \hbox (badness 6725) in paragraph at lines 46--46
-[][][]\T1/ptm/m/n/8 [Author Full Name] is with the [De-part-ment / School], [Un
-i-
- []
-
-
-Underfull \hbox (badness 5741) in paragraph at lines 46--46
-\T1/ptm/m/n/8 ver-sity / In-sti-tu-tion], [City] [Postal Code], [Coun-try] (e-m
-ail: [au-
- []
-
-(mt-cmr.cfg
+) (mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 49.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 54.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 49.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (mt-msb.cfg
+)
+(mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 57
+.
+ (t1zi4.fd
+File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
+)
 LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 7.74pt on input line 49.
-
-Underfull \hbox (badness 4316) in paragraph at lines 68--69
-[]\T1/ptm/m/n/10 We ad-dress these gaps with \T1/ptm/b/n/10 Dual-Causal\T1/ptm/
-m/n/10 , uni-fy-ing
- []
-
+(Font)              scaled to size 7.74pt on input line 57.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zi4' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
 File: figures/fig1_dual_causal_architecture.pdf Graphic file (type pdf)
 <use figures/fig1_dual_causal_architecture.pdf>
-[1
+ [1
 
 
 ]
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 8.6pt on input line 82.
+(Font)              scaled to size 8.6pt on input line 90.
+
+Underfull \vbox (badness 4792) has occurred while \output is active []
+
  [2]
-Underfull \hbox (badness 1748) in paragraph at lines 135--136
+Underfull \hbox (badness 1748) in paragraph at lines 143--144
 []\T1/ptm/m/n/10 Under the noisy-observation cyclic equi-lib-rium $\OML/cmm/m/i
 t/10 y[] \OT1/cmr/m/n/10 =
  []
 
 
-Underfull \vbox (badness 1320) has occurred while \output is active []
-
- [3]
-Underfull \hbox (badness 3098) in paragraph at lines 142--144
-\T1/ptm/m/n/10 whose first-order op-ti-mal-ity con-di-tion de-fines a ma-trix
+Underfull \hbox (badness 1430) in paragraph at lines 163--165
+\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 08$\T1/ptm/m/n/10 ) pre-vent
+s non-lin-ear RFF over-fit-ting; at $\OML/cmm/m/it/10 n[] \OMS/cmsy/m/n/10 ^^U 
+\OT1/cmr/m/n/10 32$\T1/ptm/m/n/10 ,
  []
 
-
-Underfull \hbox (badness 2435) in paragraph at lines 158--159
+[3]
+Underfull \hbox (badness 2435) in paragraph at lines 166--167
 []\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 ([](\OML/cmm/m/it/10 V[]\OT1/cmr/m/n/10 )[]
 )$ \T1/ptm/m/n/10 with stronger RFF shrink-age
  []
 
 
-Underfull \hbox (badness 1577) in paragraph at lines 171--172
-[]\T1/ptm/m/n/10 Given a bi-o-log-i-cal tar-get phe-no-type $\OML/cmm/m/it/10 y
-[] \OMS/cmsy/m/n/10 2 \U/msb/m/n/10 R[]$ \T1/ptm/m/n/10 with
+Underfull \hbox (badness 1442) in paragraph at lines 170--172
+\T1/ptm/m/n/10 shrinkage-damped cis on-target im-pulse resid-ual $[] \OT1/cmr/m
+/n/10 =
  []
 
 
-Underfull \hbox (badness 1558) in paragraph at lines 171--172
-\T1/ptm/m/n/10 rec-tional steer-ing util-ity with adap-tive damp-ing $\OML/cmm/
-m/it/10 c[] \OT1/cmr/m/n/10 =
- []
-
-
-Underfull \hbox (badness 2126) in paragraph at lines 195--197
+Underfull \hbox (badness 2126) in paragraph at lines 203--205
 \T1/ptm/m/n/10 step, rank-1 Wood-bury up-dates track pos-te-rior lever-age
  []
 
-[4] [5] (tables/tab1_cohorts.tex) [6] (tables/tab2_main_benchmark.tex)
+
+Underfull \hbox (badness 2334) in paragraph at lines 253--254
+[]\T1/ptm/m/n/10 We es-tab-lish finite-sample guar-an-tees con-nect-ing con-
+ []
+
+[4]
+Underfull \hbox (badness 2393) in paragraph at lines 273--274
+\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 995 [](\OML/cmm/m/it/10 V[]\
+OT1/cmr/m/n/10 )$\T1/ptm/m/it/10 ), epis-temic trace un-cer-tainty de-cays
+ []
+
+
+Underfull \hbox (badness 1946) in paragraph at lines 273--274
+\T1/ptm/m/it/10 mono-ton-i-cally as $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 V[]\OT
+1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 r=\OT1/cmr/m/n/10 (\OML/cm
+m/m/it/10 p[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 c[]tB\OT1/cmr/m/n/10 ) =
+ []
+
+
+Underfull \hbox (badness 1838) in paragraph at lines 297--298
+\OML/cmm/m/it/10 BL[]=\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^[[]p[]\OT1/cmr/m/n/10
+ )$\T1/ptm/m/it/10 . Be-cause $\OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/m/it
+/10 y\OT1/cmr/m/n/10 ; \OML/cmm/m/it/10 y[]\OT1/cmr/m/n/10 )$ \T1/ptm/m/it/10 i
+s $\OML/cmm/m/it/10 L[]$\T1/ptm/m/it/10 -Lipschitz ($\OML/cmm/m/it/10 L[] \OMS/
+cmsy/m/n/10 ^^T
+ []
+
+[5] (tables/tab1_cohorts.tex) [6] (tables/tab2_main_benchmark.tex)
 File: figures/fig2_learning_regret_curves.pdf Graphic file (type pdf)
 <use figures/fig2_learning_regret_curves.pdf>
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 6.88pt on input line 365.
 File: figures/fig3_benchmark_pareto_summary.pdf Graphic file (type pdf)
 <use figures/fig3_benchmark_pareto_summary.pdf>
-
-Underfull \hbox (badness 5878) in paragraph at lines 356--357
-[]\T1/ptm/m/n/10 Table IV[] and Fig. 7[](c) eval-u-ate $\OT1/cmr/m/n/10 10$\T1/
-ptm/m/n/10 -seed hy-per-pa-
- []
-
-
-Underfull \hbox (badness 7777) in paragraph at lines 356--357
-\T1/ptm/m/n/10 ram-e-ter sen-si-tiv-ity on \T1/zi4/m/n/10 K562-GWPS \T1/ptm/m/n
-/10 ($\OML/cmm/m/it/10 K \OT1/cmr/m/n/10 = 384$\T1/ptm/m/n/10 ) and
- []
 
 (tables/tab3_ablations.tex) (tables/tab6_sensitivity.tex)
 File: figures/fig4_ablation_study.pdf Graphic file (type pdf)
 <use figures/fig4_ablation_study.pdf>
-
-Underfull \hbox (badness 1648) in paragraph at lines 370--371
-[]\T1/ptm/m/n/10 Table V[] and Fig. 5[] test The-o-rem 4[] by trans-fer-ring
- []
-
-
-Underfull \hbox (badness 1596) in paragraph at lines 370--371
-\T1/ptm/m/n/10 over shared read-out genes and cal-i-brated on-line. Scale-
- []
-
+ [7]
 (tables/tab4_transfer.tex)
 File: figures/fig5_cross_cell_line_transfer.pdf Graphic file (type pdf)
 <use figures/fig5_cross_cell_line_transfer.pdf>
- [7]
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
+Underfull \vbox (badness 6741) has occurred while \output is active []
+
+ [8]
 File: figures/fig6_theory_diagnostics.pdf Graphic file (type pdf)
 <use figures/fig6_theory_diagnostics.pdf>
 File: figures/fig7_gpu_scaling_latency.pdf Graphic file (type pdf)
 <use figures/fig7_gpu_scaling_latency.pdf>
- [8]
-(tables/tab5_case_studies.tex)
+
+[9] (tables/tab5_case_studies.tex)
 File: figures/fig8_biological_steering_heatmap.pdf Graphic file (type pdf)
 <use figures/fig8_biological_steering_heatmap.pdf>
+ [10] [11]
+Underfull \vbox (badness 8038) has occurred while \output is active []
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [10]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [11]
-Underfull \hbox (badness 1406) in paragraph at lines 482--483
+ [12]
+Underfull \hbox (badness 1406) in paragraph at lines 500--501
 []\T1/ptm/m/n/9 First bound the Lip-s-chitz con-stant $\OML/cmm/m/it/9 L[]$ \T1
 /ptm/m/n/9 of $\OML/cmm/m/it/9 J\OT1/cmr/m/n/9 (\OML/cmm/m/it/9 y\OT1/cmr/m/n/9
  ; \OML/cmm/m/it/9 y[]\OT1/cmr/m/n/9 ) =
  []
 
-[12] (main.bbl [13]
+(main.bbl [13]
 Underfull \hbox (badness 1975) in paragraph at lines 184--188
 []\T1/ptm/m/n/8 P. Brouil-lard, S. Lachapelle, A. La-coste, S. Lacoste-Julien, 
 and
  []
 
-
-Underfull \hbox (badness 3029) in paragraph at lines 196--200
-[]\T1/ptm/m/n/8 N. Scher-rer, O. Bi-la-niuk, Y. An-nadani, A. Goyal, P. Schwab,
-
- []
-
-) [14] (main.aux)
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
- )
-Output written on main.xdv (14 pages, 144716 bytes).
+) [14] (main.aux) )
+Output written on main.xdv (14 pages, 153248 bytes).

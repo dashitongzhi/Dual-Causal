@@ -1,6 +1,6 @@
+\RequirePackage[T1]{fontenc}
 \documentclass[journal]{IEEEtran}
 
-\usepackage[T1]{fontenc}
 \usepackage[scaled=0.86]{inconsolata}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
@@ -14,13 +14,19 @@
 \usepackage[protrusion=true]{microtype}
 
 \allowdisplaybreaks
-\emergencystretch=2.2em
-\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
-\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 1.5pt}
-\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
-\renewcommand{\dbltopfraction}{0.90}
-\renewcommand{\dblfloatpagefraction}{0.82}
-\renewcommand{\textfraction}{0.07}
+\emergencystretch=1.4em
+\setlength{\parskip}{0pt plus 1.5pt}
+\setlength{\abovedisplayskip}{5.5pt plus 3pt minus 1.5pt}
+\setlength{\belowdisplayskip}{5.5pt plus 3pt minus 1.5pt}
+\setlength{\textfloatsep}{6pt plus 8pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{6pt plus 8pt minus 1.5pt}
+\setlength{\intextsep}{6pt plus 4pt minus 1.5pt}
+\setcounter{topnumber}{2}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.80}
+\renewcommand{\dbltopfraction}{0.72}
+\renewcommand{\dblfloatpagefraction}{0.65}
+\renewcommand{\textfraction}{0.20}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -28,7 +34,9 @@
 \newtheorem{assumption}{Assumption}
 \newtheorem{remark}{Remark}
 
-\hyphenation{op-tical net-works semi-conduc-tor bio-in-for-mat-ics sub-mod-u-lar per-turb-seq con-trol-la-bi-li-ty res-olv-ent}
+\hyphenation{op-tical net-works semi-conduc-tor bio-in-for-mat-ics sub-mod-u-lar per-turb-seq con-trol-la-bi-li-ty res-olv-ent Syl-ves-ter an-iso-trop-ic or-thog-o-nal-i-ty si-mul-ta-ne-ity}
+
+\urldef\repourl\url{https://github.com/dashitongzhi/Dual-Causal}
 
 \begin{document}
 
@@ -36,8 +44,8 @@
 
 % TODO(PERSONAL_INFO): Replace bracketed author name(s), affiliation, email, ORCID, and optional grant number before submission.
 \author{[Author Full Name]%
-\thanks{This work was supported in part by [Grant / Funding Agency, if applicable, or delete this sentence].}%
-\thanks{[Author Full Name] is with the [Department / School], [University / Institution], [City] [Postal Code], [Country] (e-mail: [author@institution.edu]; ORCID: [0000-0000-0000-0000]). Source code, reproducible Colab notebooks, and benchmark archives are publicly available at \texttt{https://github.com/dashitongzhi/Dual-Causal}.}}
+\thanks{\sloppy This work was supported in part by [Grant / Funding Agency, if applicable, or delete this sentence].}%
+\thanks{\sloppy [Author Full Name] is with the [Department / School], [University / Institution], [City] [Postal Code], [Country] (e-mail: [author@institution.edu]; ORCID: [0000-0000-0000-0000]). Code and reproducible archives are available at \repourl.}}
 
 % TODO(PERSONAL_INFO): Update target journal if not IEEE TPAMI, and replace [Author Surname]
 \markboth{SUBMITTED TO IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE}%
@@ -59,30 +67,30 @@ Dual control, cyclic structural causal models, Bayesian experimental design, sub
 
 Three methodological barriers limit current computational approaches to active perturbation control:
 
-\emph{1) Separation failures in naive control and open-loop prediction.} Certainty-equivalent exploitation ignores epistemic uncertainty and prematurely locks onto mediocre perturbation families. Conversely, pure Bayesian Optimal Experimental Design (OED) \cite{chaloner1995bayesian,rainforth2024modern} focuses experimental budget on peripheral perturbations with large prior leverage regardless of biological direction relative to $y^\star$. Meanwhile, systematic benchmarks show that heavily parameterized deep neural predictors trained from limited perturbation rounds often fail to surpass regularized linear baselines on unseen genetic perturbations \cite{ahlmann2025deep}.
+\emph{1) Separation failures in naive control and open-loop prediction.} Certainty-equivalent exploitation ignores epistemic uncertainty and prematurely locks onto mediocre perturbation families. Conversely, pure Bayesian Optimal Experimental Design (OED) \cite{chaloner1995bayesian,rainforth2024modern} focuses experimental budget on peripheral perturbations with large prior leverage regardless of biological direction relative to $y^\star$. Systematic benchmarks also show that heavily parameterized deep neural predictors trained from limited perturbation rounds often fail to surpass regularized linear baselines on unseen genetic perturbations \cite{ahlmann2025deep}.
 
-\emph{2) Homeostatic feedback cycles and endogeneity bias.} Gene regulatory networks routinely contain autoregulatory and reciprocal feedback loops whose equilibrium transcriptomes satisfy a cyclic structural equation $y = W y + B\phi + \varepsilon$ rather than an acyclic directed acyclic graph (DAG) \cite{bongers2021foundations,rothenhausler2015backshift,sethuraman2023nodags}. Enforcing strict acyclicity \cite{zheng2018dags,lopez2022dcdfg} distorts equilibrium mediation paths, whereas naive ordinary least squares on endogenous responses suffers simultaneous-equation bias without valid instrumentation \cite{chernozhukov2018double}.
+\emph{2) Homeostatic feedback cycles and endogeneity bias.} Gene regulatory networks routinely contain autoregulatory and reciprocal feedback loops whose equilibrium transcriptomes satisfy a cyclic structural equation $y = W y + B\phi + \varepsilon$ rather than a directed acyclic graph (DAG) \cite{bongers2021foundations,rothenhausler2015backshift,sethuraman2023nodags}. Enforcing strict acyclicity \cite{zheng2018dags,lopez2022dcdfg} distorts equilibrium mediation paths, whereas naive ordinary least squares on endogenous responses suffers simultaneous-equation bias without valid instrumentation \cite{chernozhukov2018double}.
 
-\emph{3) Combinatorial batch acquisition and cross-lineage transfer.} Selecting a batch of $B$ mutually non-redundant perturbations from $N \approx 10^4$ candidates while coupling control utility and posterior entropy reduction scales poorly under generic neural acquisition loops. Furthermore, when entering a new cell type, transferring causal knowledge learned in a reference screen risks negative transfer if causal rewiring distance is left uncalibrated.
+\emph{3) Combinatorial batch acquisition and cross-lineage transfer.} Selecting a batch of $B$ mutually non-redundant perturbations from $N \approx 10^4$ candidates while coupling control utility and posterior entropy reduction scales poorly under generic neural acquisition loops. Entering a new cell type also risks negative transfer if causal rewiring distance is left uncalibrated.
 
-We address these gaps with \textbf{Dual-Causal}, unifying Fel'dbaum dual control theory \cite{feldbaum1960dual,feldbaum1961dual2,bar1974dual,mesbah2018stochastic}, cross-fitted cyclic structural causal modeling \cite{bongers2021foundations,chernozhukov2018double}, and submodular batch OED \cite{nemhauser1978analysis,krause2008near}. Rather than treating causal identification and therapeutic steering as disjoint phases, Dual-Causal maintains a conjugate Matrix-Normal posterior over direct pathway sensitivities $B$ coupled to a spectral-norm-contracted cyclic feedback module $W_t = P_k M_t P_k^\top$, and acquires batches via rank-1 Woodbury greedy maximization of a composite directional control and log-determinant information objective (Fig.~\ref{fig:architecture}).
+We address these gaps with \textbf{Dual-Causal}, which integrates Fel'dbaum's dual control theory~\cite{feldbaum1960dual,feldbaum1961dual2,bar1974dual,mesbah2018stochastic}, cross-fitted cyclic structural causal modeling~\cite{bongers2021foundations,chernozhukov2018double}, and submodular batch OED~\cite{nemhauser1978analysis,krause2008near}. Instead of treating causal identification and therapeutic steering as disjoint phases, Dual-Causal maintains a conjugate Matrix-Normal posterior over direct pathway sensitivities~$B$ coupled to a spectrally contracted cyclic feedback module ($W_t = P_k M_t P_k^\top$), acquiring batches via rank-1 Woodbury greedy maximization of directional steering utility and log-determinant information gain (Fig.~\ref{fig:architecture}).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_dual_causal_architecture.pdf}
+\includegraphics[width=0.85\textwidth]{figures/fig1_dual_causal_architecture.pdf}
 \caption{Closed-loop \textbf{Dual-Causal} architecture. Prior pathway embeddings and centered random Fourier features (Block 1) feed an online low-rank cyclic structural causal model and conjugate Matrix-Normal posterior (Block 2) warmed optionally by empirical-Bayes transfer across cell lines. A rank-1 Woodbury submodular greedy selector couples bounded directional steering utility and expected information gain (Block 3) to query Perturb-seq batches (Block 4) with closed-loop theoretical guarantees.}
 \label{fig:architecture}
 \end{figure*}
 
 Our main contributions are as follows:
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{2pt plus 3pt}\setlength{\parsep}{0pt plus 1.5pt}\setlength{\topsep}{2pt plus 2pt}
 \item \textbf{Closed-loop cyclic SCM with exact Woodbury resolvent:} We decompose total perturbation response as $\Theta = (I_d - W)^{-1} B$, identifying low-rank cyclic module couplings $W_t = P_k M_t P_k^\top$ ($\|M_t\|_2 \le \rho_{\max} < 1$) via four-fold cross-fitted two-stage least squares (2SLS) inside observed data and internal holdout gating, alongside deterministic centered random Fourier feature (RFF) lifting over a canonical zero-leakage Enrichr basis.
 \item \textbf{Submodular dual-control acquisition with $(1-1/e)$ optimality:} We introduce a bounded, scale-invariant directional steering utility $J(y; y^\star) = \langle y, \hat{e}^\star\rangle / \sqrt{\|y\|_2^2 + c_0^2}$ paired with unbiased UCB exploration and exact Woodbury log-determinant information gain, proving monotonicity, submodularity, $(1-1/e)$ batch approximation ratio, and $O(\sqrt{T\ln T})$ cumulative regret.
 \item \textbf{Calibrated empirical-Bayes cross-cell-line transfer:} We formalize relevance-weighted conjugate shrinkage across cell lines, deriving a finite-sample estimation error bound controlled explicitly by relative operator rewiring distance $\|\Theta_{\mathrm{tgt}} - \Theta_{\mathrm{src}}\|_F$.
-\item \textbf{Million-cell real Perturb-seq benchmark:} Under strict zero target leakage across $3{,}046{,}757$ single cells and $10$ seeds ($80$ episodes per cohort) from six public Perturb-seq cohorts (\texttt{K562-Ess}, \texttt{RPE1-Ess}, \texttt{K562-GWPS}, \texttt{Norman-Combo}, \texttt{Jurkat-Ess}, \texttt{HepG2-Ess}) on an NVIDIA A100-SXM4-80GB GPU, Dual-Causal sweeps Best Cosine, Top-10 Recall, and Cumulative Regret over all seven baselines on both genome-wide \texttt{K562-GWPS} ($q \le 1.44\times 10^{-4}$, $0.160$ recall) and \texttt{HepG2-Ess} ($q \le 4.22\times 10^{-4}$, $0.233$ recall) in $60.97$\,ms per round using $47.32$\,MB peak VRAM at $N=9{,}866$ ($17.86\times$ smaller than \texttt{scGPT-Adapter}), recovers canonical ribosomal-nucleolar p53, DNA repair, and developmental regulators online, and validates monotonic cross-lineage rewiring ordering across aligned target genes.
+\item \textbf{Million-cell Perturb-seq and controlled SCM validation:} Under strict zero target leakage across $3{,}046{,}757$ cells ($80$ episodes per cohort) on six Perturb-seq screens and an NVIDIA A100 GPU, Dual-Causal sweeps Best Cosine, Top-10 Recall, and Regret on genome-wide \texttt{K562-GWPS} and \texttt{HepG2-Ess} ($60.97$\,ms/round, $47.32$\,MB VRAM), recovers canonical pathway regulators, validates Proposition~\ref{prop:tsls} and Remark~\ref{rem:regret_shift} on controlled confounded cyclic SCMs, and orders cross-lineage transfer gains by $\Delta_{\mathrm{rew}}$.
 \end{enumerate}
 
-The remainder of the paper proceeds as follows. After reviewing related work in Section~\ref{sec:related}, Section~\ref{sec:method} details the Dual-Causal estimator, steering utility, and batch selection algorithm. Section~\ref{sec:theory} states our four theoretical guarantees (proofs in Appendix~\ref{app:proofs}). Dataset protocols and experimental findings follow in Sections~\ref{sec:setup} and~\ref{sec:results}, before concluding with limitations in Section~\ref{sec:conclusion}.
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} details Dual-Causal, Section~\ref{sec:theory} states our guarantees (proofs in Appendix~\ref{app:proofs}), Sections~\ref{sec:setup}--\ref{sec:results} report experiments, and Section~\ref{sec:conclusion} concludes.
 
 \section{Related Work}
 \label{sec:related}
@@ -132,7 +140,7 @@ where $\gamma_t = \max(w_{\mathrm{ridge}}, 0.08 n_t)$ ($w_{\mathrm{ridge}}=6.0$)
 To prevent spurious feedback amplification when sample sizes are small, Dual-Causal evaluates interleaved four-fold out-of-fold predictive SSE across candidate feedback gains $\alpha_w \in \{0.0, 0.20, 0.45, 0.75\}$ using exact coupled cyclic solves $\Theta_f(\alpha_w)$ (accepting $\alpha_w > 0$ only when held-out SSE improves strictly by at least $0.02\%$).
 
 \subsection{Kronecker--Sylvester Cyclic Posterior and Woodbury Resolvent}
-Under the noisy-observation cyclic equilibrium $y_i = \Theta \phi_i + \tilde{\varepsilon}_i$ with $\Theta = (I_d - W_t)^{-1} B$ and prior $B \sim \mathcal{MN}(B_0^{\mathrm{eff}}, I_d, (V_0^{\mathrm{eff}})^{-1})$, plugging naive direct regression $(I_d - W_t)\hat{\Theta}_0$ back through $(I_d - W_t)^{-1}$ collapses identically to $\hat{\Theta}_0$ and erases cyclic coupling under isotropic penalties. Instead, Dual-Causal solves the coupled cyclic MAP objective over $\Theta$:
+Under the noisy-observation cyclic equilibrium $y_i = \Theta \phi_i + \tilde{\varepsilon}_i$ with $\Theta = (I_d - W_t)^{-1} B$ and prior $B \sim \mathcal{MN}(B_0^{\mathrm{eff}}, I_d, (V_0^{\mathrm{eff}})^{-1})$, plugging naive direct regression $(I_d - W_t)\hat{\Theta}_0$ back through $(I_d - W_t)^{-1}$ collapses identically to $\hat{\Theta}_0$ and erases cyclic coupling under isotropic penalties. Dual-Causal instead solves the coupled cyclic MAP objective over $\Theta$:
 \begin{equation}
 \begin{aligned}
 \min_{\Theta} &\;\frac{1}{2\sigma^2}\|Y_{\mathcal{O}_t} - \Phi_{\mathcal{O}_t}\Theta^\top\|_F^2 \\
@@ -140,7 +148,7 @@ Under the noisy-observation cyclic equilibrium $y_i = \Theta \phi_i + \tilde{\va
 \end{aligned}
 \label{eq:sylvester_obj}
 \end{equation}
-whose first-order optimality condition defines a matrix Sylvester equation:
+whose first-order optimality yields a coupled matrix Sylvester equation~\cite{golub2013matrix}:
 \begin{equation}
 \begin{aligned}
 &\Theta G_t + (I_d - W_t)^\top(I_d - W_t)\Theta V_0^{\mathrm{eff}} \\
@@ -153,14 +161,14 @@ with $G_t = \sigma^{-2}\Phi_{\mathcal{O}_t}^\top \Phi_{\mathcal{O}_t} + 10^{-5}I
 Z_k = \frac{Q_k^\top P_k^\top \big[\sigma^{-2} Y_{\mathcal{O}_t}^\top \Phi_{\mathcal{O}_t} + (I_d - W_t)^\top B_0^{\mathrm{eff}} V_0^{\mathrm{eff}}\big] S_r}{\mu \mathbf{1}_r^\top + \mathbf{1}_k \delta^\top},
 \label{eq:sylvester_closed}
 \end{equation}
-yielding coupled MAP estimates $\hat{\Theta}_{\mathrm{raw}} = \hat{\Theta}_0 + P_k(Q_k Z_k S_r^\top - P_k^\top \hat{\Theta}_0)$ and direct weights $\hat{B}_{\mathrm{raw}} = (I_d - W_t)\hat{\Theta}_{\mathrm{raw}}$ in $O(k r (d + k))$ time. Meanwhile, placing a block-diagonal prior $V_0 = \mathrm{diag}(p_{\mathrm{lin}} I_{r_{\mathrm{base}}}, p_{\mathrm{rff}} I_{r_{\mathrm{rff}}})$ initialized at $(0.80, 3.00)$ ($\sigma^2 = 0.08$) prevents nonlinear RFF overfitting; at $n_t \ge 32$, closed-form LOO-GCV adapts $(p_{\mathrm{lin}}, p_{\mathrm{rff}})$ across $\{(1.15,4.20),\allowbreak(0.80,3.00),\allowbreak(0.58,2.20),\allowbreak(0.42,1.65)\}$ under monotonic trace contraction $\mathrm{tr}(V_t^{-1}) < 0.995\,\mathrm{tr}(V_{t-1}^{-1})$.
+yielding coupled MAP estimates $\hat{\Theta}_{\mathrm{raw}} = \hat{\Theta}_0 + P_k(Q_k Z_k S_r^\top - P_k^\top \hat{\Theta}_0)$ and direct weights $\hat{B}_{\mathrm{raw}} = (I_d - W_t)\hat{\Theta}_{\mathrm{raw}}$ in $O(k r (d + k))$ time. Placing a block-diagonal prior $V_0 = \mathrm{diag}(p_{\mathrm{lin}} I_{r_{\mathrm{base}}}, p_{\mathrm{rff}} I_{r_{\mathrm{rff}}})$ initialized at $(0.80, 3.00)$ ($\sigma^2 = 0.08$) prevents nonlinear RFF overfitting; at $n_t \ge 32$, closed-form LOO-GCV adapts $(p_{\mathrm{lin}}, p_{\mathrm{rff}})$ across $\{(1.15,4.20),\allowbreak(0.80,3.00),\allowbreak(0.58,2.20),\allowbreak(0.42,1.65)\}$ under monotonic trace contraction $\mathrm{tr}(V_t^{-1}) < 0.995\,\mathrm{tr}(V_{t-1}^{-1})$.
 
 At $n_t \ge 16$, direct causal coordinates undergo non-canceling anisotropic posterior-$t$ Empirical-Bayes shrinkage $\Omega_{g,m} = \mathrm{clip}\big(1 - c_m/(1 + t_{g,m}^2),\, 0.55,\, 1.0\big)$, where $t_{g,m}^2 = \hat{B}_{\mathrm{raw},g,m}^2 / (\hat{\sigma}_{\mathrm{dir},g}^2 (V_t^{-1})_{mm})$ with stronger RFF shrinkage ($c_{\mathrm{lin}}=0.18$, $c_{\mathrm{rff}}=0.55$), producing $\tilde{B}_t = \Omega \odot \hat{B}_{\mathrm{raw}}$. Because $W_t = P_k \hat{M}_t P_k^\top$ lies inside $\mathrm{col}(P_k)$, $(I_d - W_t)^{-1}$ reduces via the exact Woodbury identity to a $k \times k$ inversion ($k \le 12 \ll d=256$):
 \begin{equation}
 (I_d - W_t)^{-1} = I_d + P_k\Big((I_k - \hat{M}_t)^{-1} - I_k\Big)P_k^\top.
 \label{eq:woodbury_resolvent}
 \end{equation}
-Additionally, when perturbed gene $g_i$ belongs to the readout panel, a shrinkage-damped cis on-target impulse residual $\hat{\gamma}_{\mathrm{cis}} = \mathrm{clip}\big(\sum_{\mathrm{cis}}(y_{j,g_j}-\hat{y}_{j,g_j})/(n_{\mathrm{cis}}+4),\, -2.5,\, 2.5\big)$ propagates through the cyclic resolvent as $\hat{\gamma}_{\mathrm{cis}}(I_d - W_t)^{-1}e_{g_i}$, yielding total predictive mean $\hat{\mu}_i = (I_d - W_t)^{-1}\tilde{B}_t \phi_i + \hat{\gamma}_{\mathrm{cis}}(I_d - W_t)^{-1}e_{g_i}\mathbb{I}[g_i \in \mathcal{G}_{\mathrm{read}}]$ and calibrated uncertainty
+When perturbed gene $g_i$ belongs to the readout panel, a shrinkage-damped cis on-target impulse residual $\hat{\gamma}_{\mathrm{cis}} = \mathrm{clip}\big(\sum_{\mathrm{cis}}(y_{j,g_j}-\hat{y}_{j,g_j})/(n_{\mathrm{cis}}+4),\allowbreak -2.5,\, 2.5\big)$ propagates through the cyclic resolvent as $\hat{\gamma}_{\mathrm{cis}}(I_d - W_t)^{-1}e_{g_i}$, giving total predictive mean $\hat{\mu}_i = (I_d - W_t)^{-1}\tilde{B}_t \phi_i + \hat{\gamma}_{\mathrm{cis}}(I_d - W_t)^{-1}e_{g_i}\mathbb{I}[g_i \in \mathcal{G}_{\mathrm{read}}]$ and calibrated uncertainty
 \begin{equation}
 \hat{s}_{i,g} = \sqrt{\big(1 + \phi_i^\top V_t^{-1} \phi_i\big)\,\hat{\sigma}_g^2},
 \label{eq:pred_calib}
@@ -168,7 +176,7 @@ Additionally, when perturbed gene $g_i$ belongs to the readout panel, a shrinkag
 where $\hat{\sigma}_g^2$ is the degrees-of-freedom-corrected residual variance clipped to $[0.02, 25.0]$.
 
 \subsection{Scale-Invariant Steering Utility and Submodular Dual Control}
-Given a biological target phenotype $y^\star \in \mathbb{R}^d$ with unit direction $\hat{e}^\star = y^\star / (\|y^\star\|_2 + 10^{-8})$, measuring raw cosine similarity becomes numerically singular near $y=0$, while unnormalized inner products $\langle y, \hat{e}^\star\rangle$ bias selection toward toxic high-magnitude viability hits. Dual-Causal therefore optimizes a bounded, smooth, scale-invariant directional steering utility with adaptive damping $c_{0,t} = c_0\,\mathrm{clip}(\mathrm{med}(\|\hat{\mu}_i\|_2) / \mathrm{med}_t,\, 0.25,\, 1.0)$ ($c_0 = 0.5$):
+Given a biological target phenotype $y^\star \in \mathbb{R}^d$ with unit direction $\hat{e}^\star = y^\star / (\|y^\star\|_2 + 10^{-8})$, measuring raw cosine similarity becomes numerically singular near $y=0$, while unnormalized inner products $\langle y, \hat{e}^\star\rangle$ bias selection toward toxic high-magnitude viability hits. Dual-Causal therefore optimizes a bounded, smooth, scale-invariant directional steering utility with adaptive damping $c_{0,t} = c_0\,\mathrm{clip}(\mathrm{med}(\|\hat{\mu}_i\|_2) / \mathrm{med}_t,\allowbreak 0.25,\, 1.0)$ ($c_0 = 0.5$):
 \begin{equation}
 J(y; y^\star) = \frac{\langle y, \hat{e}^\star \rangle}{\sqrt{\|y\|_2^2 + c_{0,t}^2}} \in (-1, 1).
 \label{eq:steering_util}
@@ -193,7 +201,7 @@ where the Gaussian log-determinant mutual information with kernel noise $\sigma_
 I_t(S) = \frac{1}{2}\ln\det\!\left(I_r + \sigma_{\mathrm{eig}}^{-2} V_t^{-1} \sum_{i \in S} \phi_i \phi_i^\top\right).
 \label{eq:eig_logdet}
 \end{equation}
-Rather than recomputing $N$ determinants at every greedy step, rank-1 Woodbury updates track posterior leverage $s_i^2 = \phi_i^\top V_{\mathrm{cur}}^{-1} \phi_i$ across all $N$ candidates in parallel on GPU: picking the highest marginal-gain candidate $b^\star = \arg\max_{i \in \mathcal{U}_t \setminus S} [u_{\mathrm{ctrl}}(i) + \frac{\lambda_t}{2}\ln(1 + s_i^2/\sigma_{\mathrm{eig}}^2)]$ updates $V_{\mathrm{cur}}^{-1}$ and $s_i^2$ in a single vector outer product:
+Rather than recomputing $N$ determinants at every greedy step, rank-1 Woodbury updates track posterior leverage $s_i^2 = \phi_i^\top V_{\mathrm{cur}}^{-1} \phi_i$ across all $N$ candidates in parallel on GPU: picking the highest marginal-gain candidate $b^\star = \arg\max_{i \in \mathcal{U}_t \setminus S} [u_{\mathrm{ctrl}}(i) + \frac{\lambda_t}{2}\ln(1 + s_i^2/\sigma_{\mathrm{eig}}^2)]$ updates $V_{\mathrm{cur}}^{-1}$ and $s_i^2$ in one vector outer product:
 \begin{equation}
 v = V_{\mathrm{cur}}^{-1}\phi_{b^\star},\quad d_b = \sigma_{\mathrm{eig}}^2 + \phi_{b^\star}^\top v,\quad s_i^2 \leftarrow s_i^2 - \frac{(\phi_i^\top v)^2}{d_b}.
 \label{eq:woodbury_batch}
@@ -242,27 +250,36 @@ Strong cross-lineage alignment amplifies cold-start precision while annealing $\
 \section{Theoretical Guarantees}
 \label{sec:theory}
 
-We establish four finite-sample guarantees connecting cyclic feedback stability, discrete submodular optimization, online steering regret, and cross-cell-line causal transfer. Full proofs appear in Appendix~\ref{app:proofs}.
+We establish finite-sample guarantees connecting confounded cyclic identification, feedback stability, discrete submodular optimization, online steering regret, and cross-cell-line causal transfer. Full proofs appear in Appendix~\ref{app:proofs}.
 
-\begin{assumption}[Bounded Signal, Noise, and Contracted Cyclic Feedback]
+\begin{assumption}[Bounded Signal, Confounded Noise, and Contracted Cyclic Feedback]
 \label{assump:regularity}
-All candidate features satisfy $\|\phi_i\|_2 \le L_\phi$ ($L_\phi \le \sqrt{2}$ under global max-norm base scaling and centered RFF). True biological data follow $y_i = \Theta^\star \phi_i + \tilde{\varepsilon}_i$ where $\Theta^\star = (I_d - W^\star)^{-1} B^\star$, $\|W^\star\|_2 \le \rho_{\max} < 1$, and zero-mean noise $\tilde{\varepsilon}_i$ is $\sigma_0$-sub-Gaussian conditioned on history $\mathcal{F}_{i-1}$.
+All candidate features satisfy $\|\phi_i\|_2 \le L_\phi$ ($L_\phi \le \sqrt{2}$ under global max-norm base scaling and centered RFF). True biological data satisfy $y_i = W^\star y_i + B^\star \phi_i + \Gamma \xi_i + \zeta_i$, where $\Theta^\star = (I_d - W^\star)^{-1} B^\star$, $\|W^\star\|_2 \le \rho_{\max} < 1$, latent confounders $\xi_i \in \mathbb{R}^q$ satisfy $\mathbb{E}[\xi_i \mid \phi_i] = 0$, and exogenous noise $\zeta_i$ has $\mathbb{E}[\zeta_i \mid \phi_i, \xi_i] = 0$, making reduced-form noise $\tilde{\varepsilon}_i = (I_d - W^\star)^{-1}(\Gamma\xi_i + \zeta_i)$ conditionally $\sigma_0$-sub-Gaussian given history $\mathcal{F}_{i-1}$.
 \end{assumption}
 
-\begin{theorem}[Cyclic Resolvent Stability and Posterior Contraction]
-\label{thm:contraction}
-Under Assumption~\ref{assump:regularity}, any estimated module matrix $W_t = P_k M_t P_k^\top$ projecting $\sigma_1(M_t) \le \rho_{\max} < 1$ guarantees exact resolvent well-posedness and bounded feedback amplification $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$. Moreover, if minimum design excitation grows as $\lambda_{\min}(V_t) \ge p_0 + c_1 tB$, then:
+\begin{proposition}[Confounding Orthogonality and Weak-Instrument Stabilization]
+\label{prop:tsls}
+Under Assumption~\ref{assump:regularity}, let $\varepsilon_i = \Gamma\xi_i + \zeta_i$ denote endogenous structural disturbances. Across interleaved four-fold cross-fitting in $D_t$:
 \begin{enumerate}
-\item Epistemic trace uncertainty decays monotonically as $\mathrm{tr}(V_t^{-1}) \le r / (p_0 + c_1 tB) = O(r/(tB))$, contracting $\lambda_t = O(t^{-0.18})$.
-\item For fixed $W^\star$, with probability at least $1-\delta$, the Matrix-Normal posterior error satisfies
+\item Because Stage-1 maps $\hat{B}_f^{\mathrm{dir}}$ depend only on $D_t \setminus D_{t,f}$ and zero-leakage priors satisfy $\mathbb{E}[\varepsilon_i \mid \phi_i, D_t \setminus D_{t,f}] = 0$, out-of-fold instruments $U_{k,i} = P_k^\top \hat{B}_{f(i)}^{\mathrm{dir}} \phi_i$ obey conditional orthogonality $\mathbb{E}[U_{k,i}^\top \varepsilon_i \mid D_t \setminus D_{t,f(i)}, P_k] = 0$ (up to $O_p(n_t^{-1/2})$ subspace concentration of $P_k$), eliminating the in-sample simultaneity bias $\mathbb{E}[Y_k^\top \varepsilon] \neq 0$ incurred by cyclic OLS.
+\item In weak-instrument regimes where $\lambda_{\min}(U_k^\top U_k)$ vanishes, ridge damping $\gamma_t = \max(w_{\mathrm{ridge}}, 0.08 n_t)$ bounds $\|\hat{M}_t\|_2 \le (2\sqrt{\gamma_t})^{-1}\|R_k\|_2$, while singular-value projection ($\sigma_1(\hat{M}_t) \le \rho_{\max}$) and held-out SSE gating prevent variance blow-up and preserve $\|(I_d - W_t)^{-1}\|_2 \le (1 - \rho_{\max})^{-1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Cyclic Resolvent Stability and Coupled Posterior Contraction]
+\label{thm:contraction}
+Under Assumption~\ref{assump:regularity}, any estimated module matrix $W_t = P_k M_t P_k^\top$ projecting $\sigma_1(M_t) \le \rho_{\max} < 1$ guarantees exact resolvent well-posedness and bounded feedback amplification $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$. If minimum design excitation grows as $\lambda_{\min}(V_t) \ge p_0 + c_1 tB$, then:
+\begin{enumerate}
+\item Under finite-grid LOO-GCV contraction ($\mathrm{tr}(V_t^{-1}) < 0.995\,\mathrm{tr}(V_{t-1}^{-1})$), epistemic trace uncertainty decays monotonically as $\mathrm{tr}(V_t^{-1}) \le r / (p_0 + c_1 tB) = O(r/(tB))$, contracting $\lambda_t = O(t^{-0.18})$.
+\item For fixed $W^\star$, solving the non-canceling Kronecker--Sylvester MAP~\eqref{eq:sylvester_closed} with anisotropic posterior-$t$ EB shrinkage ($\Omega_{g,m} \in [0.55, 1.0]$) satisfies with probability at least $1-\delta$:
 \begin{equation}
 \begin{aligned}
-\|\hat{\Theta}_t - \Theta^\star\|_F &= O\!\Bigg(\frac{\sigma_0}{(1-\rho_{\max})\sqrt{\lambda_{\min}(V_t)}} \\
-&\qquad\quad \times \sqrt{r d + \ln\frac{1}{\delta}}\Bigg).
+\|\hat{\Theta}_t - \Theta^\star\|_F &= O\!\Bigg(\frac{\sigma_0}{(1-\rho_{\max})^2\sqrt{\lambda_{\min}(V_t)}} \\
+&\qquad\quad \times \sqrt{r d + d\ln\frac{d}{\delta}}\Bigg).
 \end{aligned}
 \label{eq:thm1_bound}
 \end{equation}
-When $W_t$ is jointly estimated via $K$-fold cross-fitted 2SLS with empirical endogeneity bias bound $\|W_t - W^\star\|_F = O_p((tB)^{-1/2})$, the cyclic resolvent error adds at most $O_p((1-\rho_{\max})^{-2}(tB)^{-1/2})$.
+When $W_t$ is jointly estimated via cross-fitted 2SLS with $\|W_t - W^\star\|_F = O_p((tB)^{-1/2})$, the cyclic resolvent error adds at most $O_p((1-\rho_{\max})^{-2}(tB)^{-1/2})$.
 \end{enumerate}
 \end{theorem}
 
@@ -270,22 +287,28 @@ When $W_t$ is jointly estimated via $K$-fold cross-fitted 2SLS with empirical en
 \label{thm:submodular}
 At every round $t$, because $u_{\mathrm{ctrl}}(i) \ge 0$ for all $i \in \mathcal{U}_t$, the Dual-Causal batch objective $F_t(S) = \sum_{i \in S} u_{\mathrm{ctrl}}(i) + \lambda_t I_t(S)$ is normalized ($F_t(\emptyset)=0$), monotonically non-decreasing, and submodular on $2^{\mathcal{U}_t}$. Consequently:
 \begin{enumerate}
-\item Rank-1 Woodbury greedy selection (Algorithm~\ref{alg:dual_causal}, lines 6--9) achieves at least $F_t(S_t) \ge (1 - e^{-1}) \max_{|S| \le B} F_t(S)$.
+\item Rank-1 Woodbury greedy selection (Algorithm~\ref{alg:dual_causal}, lines 6--9) achieves at least $F_t(S_t) \ge (1 - e^{-1})\max_{|S| \le B} F_t(S)$.
 \item Computing $S_t$ across all $N$ candidates requires exact arithmetic complexity $O(B N r + B r^2)$, avoiding naive $O(B N r^3)$ determinant evaluations.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Sublinear Cumulative Directional Steering Regret]
+\begin{theorem}[Sublinear Directional Steering Regret With Batch Delay]
 \label{thm:regret}
-Let $R_T = \sum_{t=1}^T \sum_{i \in S_t} \big(\max_{j \in \mathcal{U}_t} J(\Theta^\star \phi_j; y^\star) - J(\Theta^\star \phi_i; y^\star)\big)$ denote cumulative directional steering regret against a round-wise best perturbation inside the remaining candidate pool $\mathcal{U}_t$. Because $J(y;y^\star)$ is uniformly $L_J$-Lipschitz in $y$ with $L_J \le 2/c_{\min}$ ($c_{\min}=0.25 c_0$), under calibrated exploration radius $\beta_t = \Theta(\sqrt{r \ln(tB/\delta)})$ and non-increasing dual weight $\lambda_t \le \lambda_0$, Dual-Causal achieves with probability at least $1-\delta$:
+Define oracle utility $J_i^\star := J(\Theta^\star \phi_i; y^\star)$, cumulative remaining-pool regret $R_T = \sum_{t=1}^T \sum_{i \in S_t} (\max_{j \in \mathcal{U}_t}\allowbreak J_j^\star - J_i^\star)$, and global no-replacement top-$TB$ regret $R_T^{\mathrm{nr}} = \max_{|S|=TB}\sum_{j\in S} J_j^\star - \sum_{t=1}^T \sum_{i \in S_t} J_i^\star$. Write $\kappa_B := 1 + B L_\phi^2/(\sigma^2 p_0)$. Because $J(y;y^\star)$ is $L_J$-Lipschitz ($L_J \le 2/c_{\min}$, $c_{\min}=0.25 c_0$), under calibrated radius $\beta_t = \Theta(\sqrt{r d \ln(1 + tB/\delta)})$ and $\lambda_t \le \lambda_0$, Dual-Causal satisfies with probability at least $1-\delta$:
 \begin{equation}
 \begin{aligned}
-R_T &= O\!\Bigg(\frac{1}{c_0}\sqrt{r d B T \ln\!\Big(1 + \frac{T B L_\phi^2}{r p_0}\Big)} \\
-&\qquad\quad + \lambda_0 r \ln\!\Big(1 + \frac{T B L_\phi^2}{\sigma_{\mathrm{eig}}^2 r p_0}\Big)\Bigg) = \tilde{O}(\sqrt{T}).
+\max(R_T, R_T^{\mathrm{nr}}) &= O\!\Bigg(\frac{1}{c_0}\sqrt{\kappa_B r d B T \ln\!\Big(1 + \frac{T B L_\phi^2}{r p_0}\Big)} \\
+&\qquad\quad + \lambda_0 \kappa_B r \ln\!\Big(1 + \frac{T B L_\phi^2}{r p_0}\Big)\Bigg) \\
+&= \tilde{O}(\sqrt{T}).
 \end{aligned}
 \label{eq:thm3_regret}
 \end{equation}
 \end{theorem}
+
+\begin{remark}[Static-Oracle vs.\ No-Replacement Regret Equivalence]
+\label{rem:regret_shift}
+Ordering true utilities as $J_{(1)}^\star \ge \dots \ge J_{(N)}^\star$, the empirical static-ceiling regret $R_T^{\mathrm{static}} = \sum_{t=1}^T \sum_{i \in S_t} (J_{(1)}^\star - J(\Theta^\star \phi_i; y^\star))$ reported in finite-horizon benchmarks differs from global no-replacement top-$TB$ regret $R_T^{\mathrm{nr}}$ by the exact policy-invariant constant $\sum_{m=1}^{TB}(J_{(1)}^\star - J_{(m)}^\star) = R_T^{\mathrm{static}} - R_T^{\mathrm{nr}}$, preserving pairwise baseline ordering identically while bounding $R_T^{\mathrm{nr}} = \tilde{O}(\sqrt{T})$.
+\end{remark}
 
 \begin{theorem}[Empirical-Bayes Cross-Cell-Line Transfer Acceleration]
 \label{thm:transfer}
@@ -338,22 +361,22 @@ On the denser $2{,}057$--$2{,}393$-gene essentiality screens, Dual-Causal leads 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig2_learning_regret_curves.pdf}
+\includegraphics[width=0.78\textwidth]{figures/fig2_learning_regret_curves.pdf}
 \caption{Closed-loop trajectories across six Perturb-seq cohorts (mean $\pm$ SEM over $80$ runs). Top row: best target cosine alignment ($\uparrow$); bottom row: cumulative regret reduction relative to Random ($\uparrow$). Pure-EIG fails to climb target cosine curves on genome-wide \texttt{K562-GWPS}, whereas Dual-Causal tracks or leads alignment while maximizing regret savings.}
 \label{fig:curves}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig3_benchmark_pareto_summary.pdf}
-\caption{(a) Top-10 active causal regulator recall across six human Perturb-seq screens. (b) Paired Wilcoxon BH-FDR significance ($-\log_{10} q$) across regret comparisons ($^{*}q<0.05$, $^{**}q<0.01$, $^{***}q<0.001$). (c) Cohort-averaged Pareto frontier comparing held-out Pearson $R$ against percentage regret reduction over random selection.}
+\includegraphics[width=0.78\textwidth]{figures/fig3_benchmark_pareto_summary.pdf}
+\caption{(a) Top-10 active causal regulator recall across six human Perturb-seq screens. (b) Paired Wilcoxon BH-FDR significance ($-\log_{10} q$) across regret comparisons ($^{*}q<0.05$, $^{**}q<0.01$, $^{***}q<0.001$). (c) Cohort-averaged Pareto frontier comparing held-out Pearson $R$ against percentage regret reduction over random selection (Cousineau--Morey within-cohort paired SEM crosshairs; dashed ceiling marks Dual-Causal at $7.98\%$).}
 \label{fig:pareto}
 \end{figure*}
 
 \subsection{Component Ablations and Sensitivity Frontier}
-Table~\ref{tab:ablations} and Fig.~\ref{fig:ablations} isolate each algorithmic module across \texttt{K562-GWPS}, \texttt{RPE1-Ess}, and \texttt{Jurkat-Ess} with paired Wilcoxon BH-FDR testing. Removing expected information gain (\texttt{Abl-NoEIG}) sharply raises regret on \texttt{K562-GWPS} ($123.88 \to 128.90$, $q=1.58\times 10^{-10}$), \texttt{RPE1-Ess} ($62.04 \to 62.73$, $q=2.17\times 10^{-2}$), and \texttt{Jurkat-Ess} ($58.89 \to 60.63$, $q=1.14\times 10^{-4}$), while collapsing held-out Pearson $R$ ($0.084 \to 0.058$, $q=1.80\times 10^{-12}$; $0.420 \to 0.309$, $q=3.86\times 10^{-11}$; $0.172 \to 0.127$, $q=5.37\times 10^{-10}$). Disabling Woodbury submodular diversity (\texttt{Abl-NoSubmodular}) likewise degrades regret across all three cohorts ($130.26$, $q=2.46\times 10^{-14}$ on \texttt{K562-GWPS}; $63.94$, $q=1.37\times 10^{-8}$ on \texttt{RPE1-Ess}; $60.60$, $q=3.76\times 10^{-7}$ on \texttt{Jurkat-Ess}) and drops \texttt{K562-GWPS} Top-10 recall from $0.160$ to $0.099$ as batches select redundant neighbors. Setting structural feedback to zero (\texttt{Abl-NoCyclic}) raises \texttt{RPE1-Ess} and \texttt{K562-GWPS} regret ($62.18$ and $124.01$) and significantly reduces \texttt{Jurkat-Ess} held-out Pearson $R$ ($0.172 \to 0.168$, $q=3.73\times 10^{-2}$), while \texttt{Dual-Causal} achieves the lowest regret ($62.04$) and highest Top-10 recall ($0.116$) across all six variants on \texttt{RPE1-Ess}.
+Table~\ref{tab:ablations} and Fig.~\ref{fig:ablations} isolate each algorithmic module across \texttt{K562-GWPS}, \texttt{RPE1-Ess}, and \texttt{Jurkat-Ess} with paired Wilcoxon BH-FDR testing. Removing expected information gain (\texttt{Abl-NoEIG}) sharply raises regret on \texttt{K562-GWPS} ($123.88 \to 128.90$, $q=1.58\times 10^{-10}$), \texttt{RPE1-Ess} ($62.04 \to 62.73$, $q=2.17\times 10^{-2}$), and \texttt{Jurkat-Ess} ($58.89 \to 60.63$, $q=1.14\times 10^{-4}$), while reducing held-out Pearson $R$ ($0.084 \to 0.058$, $q=1.80\times 10^{-12}$; $0.420 \to 0.309$, $q=3.86\times 10^{-11}$; $0.172 \to 0.127$, $q=5.37\times 10^{-10}$). Disabling Woodbury submodular diversity (\texttt{Abl-NoSubmodular}) likewise degrades regret across all three cohorts ($130.26$, $q=2.46\times 10^{-14}$ on \texttt{K562-GWPS}; $63.94$, $q=1.37\times 10^{-8}$ on \texttt{RPE1-Ess}; $60.60$, $q=3.76\times 10^{-7}$ on \texttt{Jurkat-Ess}) and drops \texttt{K562-GWPS} Top-10 recall from $0.160$ to $0.128$ as batches select redundant neighbors. Setting structural feedback to zero (\texttt{Abl-NoCyclic}) raises \texttt{RPE1-Ess} and \texttt{K562-GWPS} regret ($62.18$ and $124.01$) and significantly lowers \texttt{Jurkat-Ess} held-out Pearson $R$ ($0.172 \to 0.168$, $q=3.73\times 10^{-2}$), while \texttt{Dual-Causal} achieves the lowest regret ($62.04$) and highest Top-10 recall ($0.116$) across all six variants on \texttt{RPE1-Ess}.
 
-Table~\ref{tab:sensitivity} and Fig.~\ref{fig:scaling}(c) evaluate $10$-seed hyperparameter sensitivity on \texttt{K562-GWPS} ($K=384$) and \texttt{RPE1-Ess} ($K=192$). Varying initial dual weight $\lambda_0 \in \{0.00, 0.12, 0.28, 0.48, 0.68, 0.90\}$ yields a clean convex U-curve whose minimum coincides exactly with default $\lambda_0=0.48$ on both cohorts: \texttt{K562-GWPS} regret drops from $130.14$ ($\lambda_0=0$) through $124.62$ ($0.12$) and $124.19$ ($0.28$) to $123.88$ ($0.48$) before rising to $124.19$ ($0.68$) and $125.01$ ($0.90$); \texttt{RPE1-Ess} drops identically from $62.87$ ($0$) through $62.44$ ($0.12$) and $62.13$ ($0.28$) to $62.04$ ($0.48$) before rising to $62.53$ ($0.68$) and $62.78$ ($0.90$). Under fixed query budget $K=TB$, moderate batch schedules ($(T=24, B=16)$: $123.60$ regret, $0.189$ recall on \texttt{K562-GWPS}; $(T=6, B=32)$: $61.42$ regret, $0.164$ recall on \texttt{RPE1-Ess}) outperform delayed large-batch updates at $B=64$ ($124.44$ GWPS; $62.91$ RPE1).
+Table~\ref{tab:sensitivity} and Fig.~\ref{fig:scaling}(c) evaluate $10$-seed hyperparameter sensitivity on \texttt{K562-GWPS} ($K=384$) and \texttt{RPE1-Ess} ($K=192$). Varying initial dual weight $\lambda_0 \in \{0.00,\allowbreak 0.12,\allowbreak 0.28,\allowbreak 0.48,\allowbreak 0.68,\allowbreak 0.90\}$ yields a clean convex U-curve whose minimum coincides exactly with default $\lambda_0=0.48$ on both cohorts: \texttt{K562-GWPS} regret drops from $130.14$ ($\lambda_0=0$) through $124.62$ ($0.12$) and $124.19$ ($0.28$) to $123.88$ ($0.48$) before rising to $124.19$ ($0.68$) and $125.01$ ($0.90$); \texttt{RPE1-Ess} drops identically from $62.87$ ($0$) through $62.44$ ($0.12$) and $62.13$ ($0.28$) to $62.04$ ($0.48$) before rising to $62.53$ ($0.68$) and $62.78$ ($0.90$). Under fixed query budget $K=TB$, moderate batch schedules ($(T=24, B=16)$: $123.60$ regret, $0.189$ recall on \texttt{K562-GWPS}; $(T=6, B=32)$: $61.42$ regret, $0.164$ recall on \texttt{RPE1-Ess}) outperform delayed large-batch updates at $B=64$ ($124.44$ GWPS; $62.91$ RPE1).
 
 \input{tables/tab3_ablations.tex}
 
@@ -361,160 +384,142 @@ Table~\ref{tab:sensitivity} and Fig.~\ref{fig:scaling}(c) evaluate $10$-seed hyp
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig4_ablation_study.pdf}
-\caption{Six-variant ablation analysis across \texttt{K562-GWPS}, \texttt{RPE1-Ess}, and \texttt{Jurkat-Ess} isolating adaptive $\lambda_t$, Woodbury submodular diversity, cyclic feedback $W_t$ vs.\ DAG-only or uncoupled ($W=0$) models, and EIG exploration.}
+\includegraphics[width=0.81\textwidth]{figures/fig4_ablation_study.pdf}
+\caption{Six-variant ablation analysis across \texttt{K562-GWPS}, \texttt{RPE1-Ess}, and \texttt{Jurkat-Ess}: (a) Top-10 regulator recall, (b) out-of-sample Pearson $R$, and (c) excess cumulative regret $\Delta\mathrm{Reg}$ relative to full \texttt{Dual-Causal} ($^{*}q<0.05$, $^{***}q<0.001$ BH-FDR Wilcoxon).}
 \label{fig:ablations}
 \end{figure*}
 
 \subsection{Cross-Cell-Line Causal Transfer and Rewiring Scaling}
-Table~\ref{tab:transfer} and Fig.~\ref{fig:transfer} test Theorem~\ref{thm:transfer} by transferring the \texttt{K562-Ess} operator into three recipient lineages aligned over shared readout genes and calibrated online. Scale-normalized shared-gene rewiring distance $\Delta_{\mathrm{rew}} = \|\bar{\Theta}_{\mathrm{tgt}} - \bar{\Theta}_{\mathrm{src}}\|_F$ ($232$--$246$ common readout genes; cosine similarity $0.498 \to 0.330 \to 0.249$) orders recipients monotonically as \texttt{RPE1-Ess} ($\Delta_{\mathrm{rew}}=1.002$) $<$ \texttt{Jurkat-Ess} ($1.158$) $<$ \texttt{HepG2-Ess} ($1.225$). Consistent with Theorem~\ref{thm:transfer}, lower rewiring produces strictly larger Round-1 cold-start alignment gains: $+16.6\%$ on \texttt{RPE1-Ess} ($0.191 \to 0.223$, lifting final Top-10 recall $+50.9\%$ from $0.116$ to $0.175$ and cutting regret $62.04 \to 61.64$) and $+11.3\%$ on \texttt{Jurkat-Ess} ($0.136 \to 0.152$, lifting final cosine $0.256 \to 0.263$, recall $0.096 \to 0.116$, and reducing regret $58.89 \to 58.64$). On the most rewired hepatic recipient \texttt{HepG2-Ess} ($\Delta_{\mathrm{rew}}=1.225$, $\cos=0.249$), mild cold-start mismatch ($0.179 \to 0.174$) is damped by online scale calibration and sample-size annealing ($\kappa_t = O(t^{-2})$), improving held-out Pearson $R$ ($0.379 \to 0.390$) with minimal regret drag ($+0.33$, $50.41 \to 50.74$).
+Table~\ref{tab:transfer} and Fig.~\ref{fig:transfer} test Theorem~\ref{thm:transfer} by transferring the \texttt{K562-Ess} operator into three recipient lineages aligned over shared readout genes and calibrated online. Scale-normalized shared-gene rewiring distance $\Delta_{\mathrm{rew}} = \|\bar{\Theta}_{\mathrm{tgt}} - \bar{\Theta}_{\mathrm{src}}\|_F$ ($232$--$246$ common readout genes; cosine similarity $0.498 \to 0.330 \to 0.249$) orders recipients monotonically as \texttt{RPE1-Ess} ($\Delta_{\mathrm{rew}}=1.002$) $<$ \texttt{Jurkat-Ess} ($1.158$) $<$ \texttt{HepG2-Ess} ($1.225$). Consistent with Theorem~\ref{thm:transfer}, lower rewiring yields larger Round-1 cold-start alignment gains: $+16.6\%$ on \texttt{RPE1-Ess} ($0.191 \to 0.223$, lifting final Top-10 recall $+50.9\%$ from $0.116$ to $0.175$ and cutting regret $62.04 \to 61.64$) and $+11.3\%$ on \texttt{Jurkat-Ess} ($0.136 \to 0.152$, lifting final cosine $0.256 \to 0.263$, recall $0.096 \to 0.116$, and reducing regret $58.89 \to 58.64$). On the most rewired hepatic recipient \texttt{HepG2-Ess} ($\Delta_{\mathrm{rew}}=1.225$, $\cos=0.249$), mild cold-start mismatch ($0.179 \to 0.174$) is damped by online scale calibration and sample-size annealing ($\kappa_t = O(t^{-2})$), improving held-out Pearson $R$ ($0.379 \to 0.390$) with minimal regret drag ($+0.33$, $50.41 \to 50.74$).
 
 \input{tables/tab4_transfer.tex}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig5_cross_cell_line_transfer.pdf}
+\includegraphics[width=0.81\textwidth]{figures/fig5_cross_cell_line_transfer.pdf}
 \caption{Cross-cell-line causal transfer from \texttt{K562-Ess} to \texttt{RPE1-Ess}, \texttt{Jurkat-Ess}, and \texttt{HepG2-Ess}: (a) cold-start Round-1 target alignment gain, (b) cumulative regret savings trajectories across rounds $t=1,\dots,12$, and (c) shared-gene normalized operator rewiring distance $\Delta_{\mathrm{rew}}$ vs.\ regret savings validating Theorem~\ref{thm:transfer}.}
 \label{fig:transfer}
 \end{figure*}
 
-\subsection{Theoretical Diagnostics and NVIDIA A100 Scalability}
-Empirical diagnostics across closed-loop rounds verify Theorems~\ref{thm:contraction}--\ref{thm:regret} quantitatively (Fig.~\ref{fig:diagnostics}). Posterior trace $\mathrm{tr}(V_t^{-1})$ contracts monotonically across all screens (dropping from $16.88$ to $11.36$ on \texttt{K562-GWPS} and $32.59$--$32.73$ to $14.14$--$14.52$ on essentiality libraries), smoothly annealing $\lambda_t$ from $0.480$ to $0.371$--$0.388$. Empirical $95\%$ credible interval coverage tracks the $0.95$ nominal level ($0.950$--$0.965$ on essentiality screens; $0.973$--$0.981$ on \texttt{Norman-Combo} and \texttt{K562-GWPS}), while interleaved 4-fold cross-fitted cyclic gains reach $\alpha_w \le 0.750$ with spectral norms strictly bounded at $\rho(M_t) \le 0.540 < \rho_{\max}=0.72$, guaranteeing well-conditioned Woodbury resolvents throughout training.
+\subsection{Theoretical Diagnostics, Stress Suites, and NVIDIA A100 Scalability}
+Empirical diagnostics across closed-loop Perturb-seq rounds match Theorems~\ref{thm:contraction}--\ref{thm:regret} quantitatively (Fig.~\ref{fig:diagnostics}(a)--(c)). Posterior trace $\mathrm{tr}(V_t^{-1})$ contracts monotonically across all screens (dropping from $16.88$ to $11.36$ on \texttt{K562-GWPS} and $32.59$--$32.73$ to $14.14$--$14.52$ on essentiality libraries), smoothly annealing $\lambda_t$ from $0.480$ to $0.371$--$0.388$. Empirical $95\%$ credible interval coverage tracks the $0.95$ nominal level once $n_t \ge 32$ activates LOO-GCV adaptation ($0.950$--$0.965$ on essentiality screens; $0.973$--$0.981$ on \texttt{Norman-Combo} and \texttt{K562-GWPS}), while interleaved 4-fold cross-fitted cyclic gains reach $\alpha_w \le 0.750$ with spectral norms strictly bounded at $\|M_t\|_2 \le 0.540 < \rho_{\max}=0.72$, guaranteeing well-conditioned Woodbury resolvents throughout screening.
 
-In an exclusive $0\%$-idle NVIDIA A100-SXM4-80GB benchmark across $N \in [500, 9{,}866]$ in \texttt{K562-GWPS} (Fig.~\ref{fig:scaling}), Dual-Causal keeps per-round latency nearly pool-size invariant ($64.05$\,ms at $N=500$, $57.49$\,ms at $N=2{,}000$, and $60.97$\,ms at $N=9{,}866$ across a $19.7\times$ library expansion). At $N=9{,}866$, Dual-Causal runs $4.03\times$ faster than $2$-layer \texttt{scGPT-Adapter} ($245.46$\,ms), $3.00\times$ faster than \texttt{GEARS-Active} ($183.01$\,ms), and $1.62\times$ faster than \texttt{CPA-Active} ($99.02$\,ms), while requiring only $47.32$\,MB peak VRAM: an $17.86\times$ memory reduction relative to \texttt{scGPT-Adapter} ($845.19$\,MB), $4.34\times$ over \texttt{GEARS-Active} ($205.15$\,MB), and $3.82\times$ over \texttt{CPA-Active} ($180.56$\,MB).
+To test Proposition~\ref{prop:tsls} and Theorem~\ref{thm:regret} against known ground-truth cyclic operators $(W^\star, B^\star)$ under controlled confounding and horizon scaling, we additionally executed a separate $10$-seed local CPU cyclic-SCM stress suite ($N=320$--$400$, $d=48$, $k^\star=8$; separate from A100 Perturb-seq screens). Across latent confounder scales $\sigma_\xi \in \{0.25, 0.50, 0.75, 1.00\}$ (Fig.~\ref{fig:diagnostics}(d)), Dual-Causal cuts direct causal error $\|\hat{B}_T - B^\star\|_F / \|B^\star\|_F$ by $12.9\%$--$20.3\%$ below confounded cyclic OLS ($0.556$ vs.\ $0.698$ at $\sigma_\xi=0.25$; $1.016$ vs.\ $1.252$ at $0.50$; $2.016$ vs.\ $2.315$ at $1.00$; all $p = 9.77\times 10^{-4}$) and achieves lower counterfactual top-hub clamping error $\mathrm{do}(y_S = 0)$ than both cyclic OLS ($p \le 1.37\times 10^{-2}$ for $\sigma_\xi \le 0.75$) and acyclic \texttt{DCD-FG} ($p \le 1.37\times 10^{-2}$ across all $\sigma_\xi$). In weak-instrument regimes ($\kappa_{\mathrm{inst}} \in \{0.10, 0.25, 0.50, 1.00\}$ at $\sigma_\xi=0.35$), ridge damping and held-out SSE gating keep cyclic feedback error bounded ($\|W_T - W^\star\|_F / \|W^\star\|_F = 1.071$--$1.146$ vs.\ $1.455$--$1.469$ for unregularized 2SLS; $-26.7\%$ at $\kappa_{\mathrm{inst}}=0.10$, $p = 9.77\times 10^{-4}$). Varying horizon $T \in \{4, 8, 12, 16, 24\}$ ($B=8$) reduces per-query no-replacement regret $R_T^{\mathrm{nr}}/(TB)$ monotonically from $0.3011$ ($T=4$) through $0.2270$ ($8$), $0.2000$ ($12$), and $0.1865$ ($16$) to $0.1655$ ($24$, $-45.0\%$), while normalized $R_T^{\mathrm{nr}}/\sqrt{TB\ln(1+TB)}$ stays tightly bounded in $[0.889, 1.000]$, matching Theorem~\ref{thm:regret} and Remark~\ref{rem:regret_shift}.
+
+In an exclusive $0\%$-idle NVIDIA A100-SXM4-80GB benchmark across $N \in [500, 9{,}866]$ in \texttt{K562-GWPS} (Fig.~\ref{fig:scaling}(a)--(b)), Dual-Causal keeps per-round latency nearly pool-size invariant ($64.05$\,ms at $N=500$, $57.49$\,ms at $N=2{,}000$, and $60.97$\,ms at $N=9{,}866$ across a $19.7\times$ library expansion). At $N=9{,}866$, Dual-Causal runs $4.03\times$ faster than $2$-layer \texttt{scGPT-Adapter} ($245.46$\,ms), $3.00\times$ faster than \texttt{GEARS-Active} ($183.01$\,ms), and $1.62\times$ faster than \texttt{CPA-Active} ($99.02$\,ms), while requiring only $47.32$\,MB peak VRAM: an $17.86\times$ memory reduction relative to \texttt{scGPT-Adapter} ($845.19$\,MB), $4.34\times$ over \texttt{GEARS-Active} ($205.15$\,MB), and $3.82\times$ over \texttt{CPA-Active} ($180.56$\,MB).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig6_theory_diagnostics.pdf}
-\caption{Empirical diagnostics verifying Theorems~\ref{thm:contraction}--\ref{thm:regret} across closed-loop rounds: (a) monotonic epistemic trace contraction $\mathrm{tr}(V_t^{-1})/\mathrm{tr}(V_1^{-1})$ against a $1/t$ guide, (b) empirical $95\%$ credible interval coverage relative to the $0.95$ nominal level, and (c) estimated cyclic module spectral norm $\rho(M_t)$ constrained strictly below $\rho_{\max}=0.72$.}
+\includegraphics[width=0.80\textwidth]{figures/fig6_theory_diagnostics.pdf}
+\caption{Empirical and controlled SCM diagnostics verifying Proposition~\ref{prop:tsls} and Theorems~\ref{thm:contraction}--\ref{thm:regret}: (a) monotonic epistemic trace contraction $\mathrm{tr}(V_t^{-1})/\mathrm{tr}(V_1^{-1})$ against a $1/t$ guide, (b) empirical $95\%$ credible interval coverage showing LOO-GCV stabilization at $n_t \ge 32$, (c) cyclic module spectral norm $\|M_t\|_2$ bounded strictly below $\rho_{\max}=0.72$, and (d) $10$-seed CPU cyclic-SCM latent confounding and weak-instrument stress suite.}
 \label{fig:diagnostics}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig7_gpu_scaling_latency.pdf}
-\caption{Exclusive $0\%$-idle NVIDIA A100-SXM4-80GB scalability and sensitivity across pool sizes $N \in [500, 9{,}866]$ on \texttt{K562-GWPS}: (a) per-round latency (log scale), (b) peak GPU memory footprint, and (c) $10$-seed cumulative regret across $\lambda_0$ (bottom) and iso-budget batch schedules $(T,B)$ (top).}
+\includegraphics[width=0.80\textwidth]{figures/fig7_gpu_scaling_latency.pdf}
+\caption{Exclusive $0\%$-idle NVIDIA A100-SXM4-80GB scalability and convex hyperparameter sensitivity on \texttt{K562-GWPS} and \texttt{RPE1-Ess}: (a) per-round latency (log scale), (b) peak GPU VRAM footprint, and (c) $10$-seed excess regret $\Delta\mathrm{Reg}$ across $\lambda_0 \in [0, 0.90]$ confirming the convex optimum at default $\lambda_0^\star = 0.48$.}
 \label{fig:scaling}
 \end{figure*}
 
 \subsection{Biological Case Studies and Transcriptional Signature Steering}
-Without access to expression targets prior to query selection, Dual-Causal online trajectories recover established pathway regulators across human lineages (Table~\ref{tab:case_studies} and Fig.~\ref{fig:heatmap}). On \texttt{HepG2-Ess} targeting \texttt{p53 Activation / E2F Arrest}, active screening identifies exact oracle optima \texttt{RPL18A} ($0.585 = 0.585$ cosine), \texttt{MCM6} targeting \texttt{DNA Damage Repair} ($0.346 = 0.346$), and nucleolar PeBoW ribosome-biogenesis factor \texttt{PES1}, hallmarks of ribosomal-stress MDM2 sequestration driving p53 stabilization. In \texttt{K562-GWPS}, it hits exact oracle \texttt{XPO1} ($0.351 = 0.351$) under \texttt{p53 Activation / E2F Arrest} and mitochondrial translation regulators \texttt{MRPL27}/\texttt{GFM1} alongside \texttt{ERCC2} ($0.399$ vs.\ $0.442$) under \texttt{IFN-Alpha Up / MYC Down}. In \texttt{K562-Ess}, it recovers exact oracle \texttt{VPS28} ($0.463 = 0.463$) and near-oracle \texttt{BCR} ($0.373$ vs.\ $0.374$); in \texttt{Jurkat-Ess}, exact oracles \texttt{XRCC5} ($0.398 = 0.398$) and \texttt{PPIA} ($0.369 = 0.369$); in \texttt{RPE1-Ess}, \texttt{PABPC1} ($0.448$) and \texttt{UTP3}/\texttt{NOL7} ($0.433$ vs.\ $0.449$); and on \texttt{Norman-Combo}, Pioneer/HOX synergistic pair \texttt{FOXA1+HOXB9} ($0.520$ vs.\ $0.523$ oracle). Direct gene-level readout profiles in Fig.~\ref{fig:heatmap} confirm coherent directional concordance between recovered hits and unobserved Hallmark signatures across both up- and down-regulated markers.
+Without access to expression targets prior to query selection, Dual-Causal online trajectories recover established pathway regulators across human lineages (Table~\ref{tab:case_studies} and Fig.~\ref{fig:heatmap}). On \texttt{HepG2-Ess}, active screening identifies exact oracle optima \texttt{RPL18A} ($0.585 = 0.585$ cosine) and nucleolar PeBoW ribosome-biogenesis factor \texttt{PES1} ($0.575$) under \texttt{p53 Activation / E2F Arrest}, hallmarks of ribosomal-stress MDM2 sequestration driving p53 stabilization, alongside exact oracle \texttt{MCM6} ($0.346 = 0.346$) under \texttt{IFN-Alpha Up / MYC Down}. In \texttt{K562-GWPS}, it hits exact oracle \texttt{XPO1} ($0.351 = 0.351$) under \texttt{p53 Activation / E2F Arrest} and mitochondrial translation regulators \texttt{MRPL27}/\texttt{GFM1} alongside \texttt{ERCC2} ($0.399$ vs.\ $0.442$) under \texttt{IFN-Alpha Up / MYC Down}. In \texttt{K562-Ess}, it recovers exact oracle \texttt{VPS28} ($0.463 = 0.463$) and near-oracle \texttt{BCR} ($0.373$ vs.\ $0.374$); in \texttt{Jurkat-Ess}, exact oracles \texttt{XRCC5} ($0.398 = 0.398$) and \texttt{PPIA} ($0.369 = 0.369$); in \texttt{RPE1-Ess}, \texttt{PABPC1} ($0.448$) and \texttt{UTP3}/\texttt{NOL7} ($0.433$ vs.\ $0.449$); and on \texttt{Norman-Combo}, Pioneer/HOX synergistic pair \texttt{FOXA1+HOXB9} ($0.520$ vs.\ $0.523$ oracle). Direct gene-level readout profiles in Fig.~\ref{fig:heatmap} show coherent directional concordance between recovered hits and unobserved Hallmark signatures across both up- and down-regulated markers.
 
 \input{tables/tab5_case_studies.tex}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig8_biological_steering_heatmap.pdf}
-\caption{Normalized differential expression heatmaps ($\Delta y$) across top up- and down-regulated target genes on four Perturb-seq screens, comparing unseen Hallmark target signature $y^\star$ against oracle optimal perturbation, top two Dual-Causal online discoveries (DC \#1, DC \#2), and Random top discovery.}
+\includegraphics[width=0.80\textwidth]{figures/fig8_biological_steering_heatmap.pdf}
+\caption{Row-normalized differential expression heatmaps ($\Delta y$) across up- and down-regulated target genes (separated by vertical dashed line when bidirectional) on four Perturb-seq screens, comparing unseen Hallmark target $y^\star$ against oracle optimal perturbation, top two Dual-Causal online discoveries (DC \#1, DC \#2), and Random top discovery.}
 \label{fig:heatmap}
 \end{figure*}
 
 \section{Discussion and Conclusion}
 \label{sec:conclusion}
 
-Our $10$-seed, $3{,}046{,}757$-cell study clarifies when analytic closed-loop dual control excels and where deep latent models remain competitive. On genome-wide Perturb-seq libraries ($N \approx 10^4$) and hepatic stress screens (\texttt{HepG2-Ess}), signal sparsity across neutral loci causes unguided exploration and heavily parameterized neural adapters ($35$-epoch \texttt{CPA}, \texttt{GEARS}, and $2$-layer \texttt{scGPT-Adapter}) to lose efficiency over finite experimental horizons, whereas Dual-Causal's Kronecker--Sylvester cyclic posterior, anisotropic coordinate shrinkage, and Woodbury submodular acquisition deliver significant regret reductions over every baseline ($q \le 1.44\times 10^{-4}$ on \texttt{K562-GWPS}, $q \le 4.22\times 10^{-4}$ on \texttt{HepG2-Ess}) at $60.97$\,ms per round using $17.86\times$ less VRAM than \texttt{scGPT-Adapter}. Conversely, inside compact $2{,}057$--$2{,}393$-gene essentiality pools (\texttt{K562-Ess}, \texttt{RPE1-Ess}, \texttt{Jurkat-Ess}) where most perturbations elicit strong phenotypes, deep compositional autoencoders (\texttt{CPA-Active}) remain competitive in regret, yet Dual-Causal still leads \texttt{K562-Ess} and \texttt{Jurkat-Ess} in Best Cosine and Top-10 recall while maintaining calibrated $95\%$ intervals ($0.950$--$0.981$ vs.\ $0.823$--$0.837$ for \texttt{GEARS-Active}).
+Our $3{,}046{,}757$-cell study delineates when analytic dual control outperforms deep surrogates. On genome-wide \texttt{K562-GWPS} ($N=9{,}866$) and \texttt{HepG2-Ess}, signal sparsity across neutral loci slows $35$-epoch neural adapters (\texttt{CPA}, \texttt{GEARS}, \texttt{scGPT-Adapter}), whereas Dual-Causal cuts regret significantly over all seven baselines ($q \le 1.44\times 10^{-4}$ and $4.22\times 10^{-4}$) in $60.97$\,ms/round using $17.86\times$ less VRAM than \texttt{scGPT-Adapter}. Inside dense essentiality pools (\texttt{K562-Ess}, \texttt{RPE1-Ess}, \texttt{Jurkat-Ess}), \texttt{CPA-Active} matches regret closely, yet Dual-Causal retains Best Cosine and Top-10 recall leadership on \texttt{K562-Ess} and \texttt{Jurkat-Ess} with calibrated $95\%$ intervals ($0.950$--$0.981$ vs.\ $0.823$--$0.837$ for \texttt{GEARS-Active}).
 
-Three limitations motivate future extensions. First, our cyclic module $W_t$ operates over a linear low-rank subspace conservatively gated against finite-sample variance; integrating nonlinear cyclic flow blocks \cite{sethuraman2023nodags} with explicit resolvent stability caps could capture richer epistasis. Second, external Enrichr coverage spans $90.0\%$--$94.2\%$ of screened perturbations, leaving poorly annotated orphan genes reliant on degree features. Third, while gene-aligned scale-calibrated transfer boosted Round-1 alignment on \texttt{RPE1-Ess} ($+16.6\%$) and \texttt{Jurkat-Ess} ($+11.3\%$) and prevented negative regret drag on \texttt{HepG2-Ess} ($+0.33$), meta-learning per-pathway shrinkage weights $\tau_k$ could further exploit shared transcriptional modules across distant tissues.
+Three limitations remain. First, our cyclic operator $W_t$ acts on a conservatively gated low-rank subspace; pairing nonlinear cyclic flows~\cite{sethuraman2023nodags} with resolvent caps could capture richer epistasis. Second, external Enrichr annotations cover $90.0\%$--$94.2\%$ of genes, leaving unannotated orphans reliant on degree priors. Third, extending global shrinkage $\kappa_t$ to pathway-specific weights $\tau_k$ may strengthen transfer across distant tissues without inducing negative drag on diverging lineages (e.g., \texttt{HepG2-Ess}).
 
-In summary, Dual-Causal bridges Fel'dbaum dual control, cyclic structural causal inference, and submodular experimental design for active Perturb-seq screening. Across $3{,}046{,}757$ single cells and $80$ episodes per cohort on an NVIDIA A100-SXM4-80GB GPU, the framework delivers top cohort-averaged regret savings ($7.98\%$), $(1-1/e)$ Woodbury batch optimality, $O(\sqrt{rdBT\ln T} + \lambda_0 r\ln(TB))$ directional regret, calibrated posterior coverage ($0.950$--$0.981$), and $60.97$\,ms A100 scalability suited to real-time closed-loop cellular engineering.
+Dual-Causal unifies Fel'dbaum dual control, confounded cyclic structural modeling, and Woodbury submodular design for closed-loop Perturb-seq screening, combining $(1-1/e)$ batch optimality and $\tilde{O}(\sqrt{T})$ regret with top cohort-averaged regret savings ($7.98\%$), calibrated coverage ($0.950$--$0.981$), and $60.97$\,ms A100 runtime.
 
 \appendices
 \begingroup
 \small
-\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{3.5pt plus 2.5pt minus 1pt}
+\setlength{\belowdisplayskip}{3.5pt plus 2.5pt minus 1pt}
 
 \section{Proofs of Theoretical Guarantees}
 \label{app:proofs}
 
-\subsection{Proof of Theorem~\ref{thm:contraction} (Stability and Posterior Contraction)}
+\subsection{Proof of Proposition~\ref{prop:tsls} (Confounded 2SLS Robustness)}
 \begin{proof}
-By construction \eqref{eq:low_rank_W}, $W_t = P_k M_t P_k^\top$ where $P_k^\top P_k = I_k$ and singular-value clipping guarantees $\|M_t\|_2 \le \rho_{\max} < 1$. Because $P_k$ acts isometrically on $\mathrm{col}(P_k)$ and annihilates $\mathrm{col}(P_k)^\perp$, the spectral radius of $W_t$ obeys $\rho(W_t) \le \|W_t\|_2 = \|M_t\|_2 \le \rho_{\max} < 1$. Consequently, the Neumann series $(I_d - W_t)^{-1} = \sum_{m=0}^\infty W_t^m$ converges unconditionally in operator norm, yielding
-\begin{equation}
-\|(I_d - W_t)^{-1}\|_2 \le \sum_{m=0}^\infty \rho_{\max}^m = \frac{1}{1-\rho_{\max}} < \infty.
-\end{equation}
-Expanding the exact inverse for $m \ge 1$ gives $W_t^m = P_k M_t^m P_k^\top$, so $(I_d - W_t)^{-1} = I_d + P_k\big(\sum_{m=1}^\infty M_t^m\big)P_k^\top = I_d + P_k\big((I_k - M_t)^{-1} - I_k\big)P_k^\top$, establishing identity \eqref{eq:woodbury_resolvent}.
+Under Assumption~\ref{assump:regularity}, write $Y_{\mathcal{O}_t} = Y_{\mathcal{O}_t} (W^\star)^\top + \Phi_{\mathcal{O}_t}(B^\star)^\top + E_{\mathrm{str}}$, where $E_{\mathrm{str}} = \Xi\Gamma^\top + Z$ collects latent confounding $\Xi$ and exogenous noise $Z$. For fold $f$, Stage-1 ridge fit $\hat{B}_f^{\mathrm{dir}}$ uses only $D_t \setminus D_{t,f}$, while zero-leakage priors $\phi_i$ satisfy $\mathbb{E}[\varepsilon_i \mid \phi_i, D_t \setminus D_{t,f}] = 0$. Therefore, conditioned on $D_t \setminus D_{t,f}$ and fixed subspace basis $P_k$, the out-of-fold instrument $U_{k,i} = P_k^\top \hat{B}_f^{\mathrm{dir}} \phi_i$ satisfies $\mathbb{E}[U_{k,i}^\top \varepsilon_i \mid D_t \setminus D_{t,f}, P_k] = 0$, avoiding the in-sample simultaneity term $\mathbb{E}[(P_k^\top (I_d - W^\star)^{-1}\varepsilon_i)\varepsilon_i^\top] \neq 0$ in cyclic OLS \cite{chernozhukov2018double}. Second, in weak-instrument regimes ($U_k^\top U_k \succeq 0$ nearly singular), adding $\gamma_t I_k$ bounds the pseudo-inverse norm via $\sigma_j / (\sigma_j^2 + \gamma_t) \le (2\sqrt{\gamma_t})^{-1}$, ensuring $\|\hat{M}_t\|_2 \le (2\sqrt{\gamma_t})^{-1}\|R_k\|_2$; singular-value clipping onto $\rho_{\max} < 1$ and held-out SSE gating then guarantee $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$.
+\end{proof}
 
-For precision trace decay, let $\lambda_1(V_t) \ge \dots \ge \lambda_r(V_t) \ge \lambda_{\min}(V_t)$ denote eigenvalues of $V_t \in \mathbb{R}^{r \times r}$. By Weyl's inequality under positive semidefinite rank-1 updates $\sigma^{-2}\phi_i \phi_i^\top$, $\lambda_{\min}(V_t) \ge p_0 + c_1 tB$, so
-\begin{equation}
-\mathrm{tr}(V_t^{-1}) = \sum_{j=1}^r \frac{1}{\lambda_j(V_t)} \le \frac{r}{\lambda_{\min}(V_t)} \le \frac{r}{p_0 + c_1 tB},
-\end{equation}
-which implies $\lambda_t \le \lambda_0\big(\mathrm{tr}(V_t^{-1})/\mathrm{tr}(V_0^{-1})\big)^{0.18} = O(t^{-0.18})$ under linear sample growth (while $\lambda_t \le \lambda_0$ yields the $O(\lambda_0 r \ln(TB))$ exploration term in Theorem~\ref{thm:regret}).
+\subsection{Proof of Theorem~\ref{thm:contraction} (Stability and Coupled Contraction)}
+\begin{proof}
+By \eqref{eq:low_rank_W}, $W_t = P_k M_t P_k^\top$ with $P_k^\top P_k = I_k$ and $\|M_t\|_2 \le \rho_{\max} < 1$. Hence $\rho(W_t) \le \|W_t\|_2 = \|M_t\|_2 \le \rho_{\max} < 1$, so $(I_d - W_t)^{-1} = \sum_{m=0}^\infty W_t^m$ converges unconditionally with $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$, and grouping $m \ge 1$ inside $\mathrm{col}(P_k)$ yields \eqref{eq:woodbury_resolvent}.
 
-For operator error \eqref{eq:thm1_bound}, first treat $W^\star$ as fixed so $y_i^{\mathrm{dir}} = (I_d - W^\star)y_i = B^\star \phi_i + \varepsilon_i$, where $\varepsilon_i = (I_d - W^\star)\tilde{\varepsilon}_i$ is $\sigma_0(1+\rho_{\max})$-sub-Gaussian. From the Sylvester stationarity condition \eqref{eq:sylvester_kkt} specialized to $W^\star$ ($V_t = V_0 + G_t$),
+For epistemic trace decay, Weyl's inequality under $\lambda_{\min}(V_t) \ge p_0 + c_1 tB$ gives $\mathrm{tr}(V_t^{-1}) \le r/\lambda_{\min}(V_t) \le r/(p_0 + c_1 tB)$. Because the LOO-GCV grid has four fixed elements and accepts a switch only when $\mathrm{tr}(V_t^{-1}) < 0.995\,\mathrm{tr}(V_{t-1}^{-1})$, both $\mathrm{tr}(V_t^{-1})$ and $\lambda_t \le \lambda_0 (\mathrm{tr}(V_t^{-1})/\mathrm{tr}(V_0^{-1}))^{0.18} = O(t^{-0.18})$ decay monotonically.
+
+To bound the non-canceling Kronecker--Sylvester estimator \eqref{eq:sylvester_closed} at fixed $W^\star$ without assuming $(I_d-W^\star)^{-1}$ commutes with $(I_d-W^\star)^\top$, observe from \eqref{eq:sylvester_kkt} (with $B_0=0$) that $Y_{\mathcal{O}_t} = \Phi_{\mathcal{O}_t}(\Theta^\star)^\top + \tilde{E}_t$ yields the coupled error equation:
 \begin{equation}
-\hat{B}_t - B^\star = -B^\star V_0 V_t^{-1} + \sigma^{-2} \Big(\sum_{i \in \mathcal{O}_t} \varepsilon_i \phi_i^\top\Big) V_t^{-1},
+(\hat{\Theta}_{\mathrm{raw}} - \Theta^\star)G_t + K^\star (\hat{\Theta}_{\mathrm{raw}} - \Theta^\star)V_0 = \sigma^{-2}\tilde{E}_t^\top \Phi_{\mathcal{O}_t} - K^\star \Theta^\star V_0,
+\label{eq:syl_err}
 \end{equation}
-where we set $B_0 = 0$. Let $E_t = \sum_{i \in \mathcal{O}_t} \varepsilon_i \phi_i^\top \in \mathbb{R}^{d \times r}$. For each gene row $g \in \{1,\dots,d\}$, Theorem~1 of Abbasi-Yadkori et al.~\cite{abbasi2011improved} gives with probability at least $1 - \delta/d$:
+where $K^\star = (I_d - W^\star)^\top(I_d - W^\star) = U_d \mathrm{diag}(\mu) U_d^\top$ has $\sigma_{\min}(I_d - W^\star) \ge 1 - \rho_{\max}$, so $\mu_\ell \ge (1-\rho_{\max})^2$ for all $\ell \in \{1,\dots,d\}$. Projecting \eqref{eq:syl_err} onto the orthonormal eigenbasis $U_d$ on the left and generalized eigenvectors $S_r$ of $(G_t, V_0)$ ($S_r^\top V_0 S_r = I_r$, $S_r^\top G_t S_r = \mathrm{diag}(\delta)$) on the right diagonalizes the Sylvester operator:
 \begin{equation}
-\big\|e_g^\top \sigma^{-2} E_t V_t^{-1/2}\big\|_2 \le C_1 \sigma_0 \sqrt{\ln\frac{d}{\delta} + \frac{1}{2}\ln\frac{\det V_t}{\det V_0}}.
+\big[U_d^\top (\hat{\Theta}_{\mathrm{raw}} - \Theta^\star) S_r\big]_{\ell,j} = \frac{\big[U_d^\top \big(\sigma^{-2}\tilde{E}_t^\top \Phi_{\mathcal{O}_t} - K^\star \Theta^\star V_0\big) S_r\big]_{\ell,j}}{\mu_\ell + \delta_j}.
+\label{eq:syl_eig_err}
 \end{equation}
-Summing squared Frobenius norms across $g=1,\dots,d$ via a union bound and noting $\ln(\det V_t / \det V_0) \le r \ln(1 + tB L_\phi^2 / (\sigma^2 p_0))$ yields
+Since $\mu_\ell \in [(1-\rho_{\max})^2, (1+\rho_{\max})^2]$ and $(1-\rho_{\max})^2 \le 1$, every denominator obeys $\mu_\ell + \delta_j \ge (1-\rho_{\max})^2(1 + \delta_j)$. Using $(S_r S_r^\top)^{-1} = V_0$ and $S_r \mathrm{diag}(1+\delta)^{-1} S_r^\top = V_t^{-1}$, transforming back via $U_d$ and applying Abbasi-Yadkori's self-normalized martingale bound \cite{abbasi2011improved} across rows $g \in \{1,\dots,d\}$ with union bound $1-\delta/d$ yields
 \begin{equation}
 \begin{aligned}
-\|\hat{B}_t - B^\star\|_F &\le \frac{\|B^\star\|_F \|V_0\|_2}{\lambda_{\min}(V_t)} \\
-&\quad + O\!\left(\frac{\sigma_0}{\sqrt{\lambda_{\min}(V_t)}}\sqrt{r d + d\ln\frac{d}{\delta}}\right).
+\|\hat{\Theta}_{\mathrm{raw}} - \Theta^\star\|_F &\le \frac{1}{(1-\rho_{\max})^2}\Bigg(\frac{(1+\rho_{\max})^2\|\Theta^\star\|_F\|V_0\|_2}{\lambda_{\min}(V_t)} \\
+&\quad + O\!\Bigg(\frac{\sigma_0}{\sqrt{\lambda_{\min}(V_t)}}\sqrt{rd + d\ln\frac{d}{\delta}}\Bigg)\Bigg).
 \end{aligned}
+\label{eq:syl_fro_err}
 \end{equation}
-Finally, applying the resolvent perturbation identity $(I-W_t)^{-1}-(I-W^\star)^{-1} = (I-W_t)^{-1}(W_t - W^\star)(I-W^\star)^{-1}$ gives
-\begin{equation}
-\begin{aligned}
-\|\hat{\Theta}_t - \Theta^\star\|_F &\le \|(I_d - W_t)^{-1}\|_2 \|\hat{B}_t - B^\star\|_F \\
-&\quad + \frac{\|W_t - W^\star\|_F \|B^\star\|_2}{(1-\rho_{\max})^2}.
-\end{aligned}
-\end{equation}
-Under 4-fold cross-fitting inside $D_t$ \cite{chernozhukov2018double}, out-of-fold residuals eliminate in-sample endogeneity bias, leaving $O_p((1-\rho_{\max})^{-2}(tB)^{-1/2})$ cyclic estimation error.
+For anisotropic EB shrinkage $\tilde{B}_{t,g,m} = \Omega_{g,m}\hat{B}_{\mathrm{raw},g,m}$ ($1 - \Omega_{g,m} \le c_m/(1 + t_{g,m}^2)$), AM--GM ($2|t_{g,m}| \le 1 + t_{g,m}^2$) bounds each shift by $|\tilde{B}_{t,g,m} - \hat{B}_{\mathrm{raw},g,m}| \le \frac{c_m}{2}\hat{\sigma}_{\mathrm{dir},g}\sqrt{(V_t^{-1})_{mm}}$, so $\|\tilde{B}_t - \hat{B}_{\mathrm{raw}}\|_F \le \frac{c_{\max}}{2}\sqrt{d\,\hat{\sigma}_{\mathrm{dir},\max}^2 \mathrm{tr}(V_t^{-1})} = O(\sqrt{rd/\lambda_{\min}(V_t)})$ and propagates via $\|(I_d - W_t)^{-1}\|_2 \le (1-\rho_{\max})^{-1}$. Finally, the resolvent identity $(I-W_t)^{-1} - (I-W^\star)^{-1} = (I-W_t)^{-1}(W_t - W^\star)(I-W^\star)^{-1}$ bounds cross-fitted 2SLS cyclic estimation drift by $\|W_t - W^\star\|_F \|B^\star\|_2 / (1-\rho_{\max})^2 = O_p((1-\rho_{\max})^{-2}(tB)^{-1/2})$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:submodular} (Submodularity and Complexity)}
 \begin{proof}
-Fix round $t$ with $\lambda_t \ge 0$. Note $F_t(\emptyset) = 0 + \lambda_t \cdot 0 = 0$. Define the non-negative modular function $G(S) = \sum_{i \in S} u_{\mathrm{ctrl}}(i)$, which satisfies $G(S \cup \{x\}) - G(S) = u_{\mathrm{ctrl}}(x) \ge 0$ for all $x \notin S$ and zero marginal difference between nested sets ($A \subseteq B$). Next consider the Gaussian mutual information $I_t(S) = \frac{1}{2}\ln\det(V_t + \sigma_{\mathrm{eig}}^{-2}\Phi_S^\top \Phi_S) - \frac{1}{2}\ln\det(V_t)$. Defining jointly Gaussian random variables $(\theta, \{z_i\}_{i \in \mathcal{U}_t})$ with $\theta \sim \mathcal{N}(0, V_t^{-1})$ and $z_i = \phi_i^\top \theta + \eta_i$, $\eta_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_{\mathrm{eig}}^2)$, $I_t(S) = H(z_S) - H(z_S \mid \theta)$. Because $z_i$ are conditionally independent given $\theta$, $H(z_{S\cup\{x\}} \mid \theta) - H(z_S \mid \theta) = H(z_x \mid \theta)$ is constant, while unconditional differential entropy $H(z_S)$ satisfies the ``information never hurts'' inequality $H(z_x \mid z_A) \ge H(z_x \mid z_B) \ge H(z_x \mid \theta)$ for any $A \subseteq B \subseteq \mathcal{U}_t \setminus \{x\}$ \cite{krause2008near,summers2016submodularity}. Therefore marginal gain $I_t(S \cup \{x\}) - I_t(S) = H(z_x \mid z_S) - H(z_x \mid \theta) \ge 0$ is monotonically non-increasing in $S$, proving $I_t$ is normalized, monotone, and submodular. Adding the non-negative modular term $G(S)$ preserves all three properties for $F_t(S)$ with $\lambda_t \ge 0$. By Nemhauser, Wolsey, and Fisher \cite{nemhauser1978analysis}, greedy selection of $B$ items attains $F_t(S_t) \ge (1 - e^{-1})\max_{|S|\le B} F_t(S)$.
+Fix round $t$ with $\lambda_t \ge 0$. Note $F_t(\emptyset) = 0 + \lambda_t \cdot 0 = 0$. Define the non-negative modular function $G(S) = \sum_{i \in S} u_{\mathrm{ctrl}}(i)$, which satisfies $G(S \cup \{x\}) - G(S) = u_{\mathrm{ctrl}}(x) \ge 0$ for all $x \notin S$ and zero marginal difference between nested sets ($A \subseteq B$). Consider the Gaussian mutual information $I_t(S) = \frac{1}{2}\ln\det(V_t + \sigma_{\mathrm{eig}}^{-2}\Phi_S^\top \Phi_S) - \frac{1}{2}\ln\det(V_t)$. Defining jointly Gaussian $(\theta, \{z_i\}_{i \in \mathcal{U}_t})$ with $\theta \sim \mathcal{N}(0, V_t^{-1})$ and $z_i = \phi_i^\top \theta + \eta_i$, $\eta_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_{\mathrm{eig}}^2)$, $I_t(S) = H(z_S) - H(z_S \mid \theta)$. Because $z_i$ are conditionally independent given $\theta$, $H(z_{S\cup\{x\}} \mid \theta) - H(z_S \mid \theta) = H(z_x \mid \theta)$ is constant, while unconditional differential entropy $H(z_S)$ satisfies the ``information never hurts'' inequality $H(z_x \mid z_A) \ge H(z_x \mid z_B) \ge H(z_x \mid \theta)$ for any $A \subseteq B \subseteq \mathcal{U}_t \setminus \{x\}$ \cite{krause2008near,summers2016submodularity}. Marginal gain $I_t(S \cup \{x\}) - I_t(S) = H(z_x \mid z_S) - H(z_x \mid \theta) \ge 0$ is monotonically non-increasing in $S$, proving $I_t$ and $F_t$ are normalized, monotone, and submodular. By Nemhauser, Wolsey, and Fisher \cite{nemhauser1978analysis}, greedy selection of $B$ items attains $F_t(S_t) \ge (1 - e^{-1})\max_{|S|\le B} F_t(S)$.
 
 For runtime complexity, writing $V_{\mathrm{cur}}^{-1}$ after adding $b^\star$ as $V_{\mathrm{next}}^{-1} = V_{\mathrm{cur}}^{-1} - d_b^{-1} v v^\top$ via the Sherman--Morrison formula \cite{golub2013matrix} implies for every candidate $i$:
 \begin{equation}
 \phi_i^\top V_{\mathrm{next}}^{-1} \phi_i = \phi_i^\top V_{\mathrm{cur}}^{-1} \phi_i - \frac{(\phi_i^\top v)^2}{d_b},
 \end{equation}
-and Sylvester's determinant identity yields exact marginal log-determinant gain $\frac{1}{2}\ln\big(1 + \sigma_{\mathrm{eig}}^{-2}\phi_i^\top V_{\mathrm{cur}}^{-1}\phi_i\big)$. Each greedy iteration thus requires one matrix-vector multiply $\Phi_{\mathcal{U}_t} v$ in $O(Nr)$ flops and one $r \times r$ rank-1 outer product in $O(r^2)$ flops, totaling $O(BNr + Br^2)$ across $B$ selections.
+and Sylvester's determinant identity yields marginal gain $\frac{1}{2}\ln\big(1 + \sigma_{\mathrm{eig}}^{-2}\phi_i^\top V_{\mathrm{cur}}^{-1}\phi_i\big)$. Each greedy iteration thus requires one matrix-vector multiply $\Phi_{\mathcal{U}_t} v$ in $O(Nr)$ flops and one rank-1 outer product in $O(r^2)$ flops, totaling $O(BNr + Br^2)$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:regret} (Directional Steering Regret)}
+\subsection{Proof of Theorem~\ref{thm:regret} and Remark~\ref{rem:regret_shift}}
 \begin{proof}
 First bound the Lipschitz constant $L_J$ of $J(y; y^\star) = \langle y, \hat{e}^\star\rangle / \sqrt{\|y\|_2^2 + c_0^2}$. Taking the gradient with respect to $y$ gives
 \begin{equation}
 \nabla_y J(y; y^\star) = \frac{\hat{e}^\star}{\sqrt{\|y\|_2^2 + c_0^2}} - \frac{\langle y, \hat{e}^\star\rangle y}{(\|y\|_2^2 + c_0^2)^{3/2}}.
 \end{equation}
-By triangle inequality and $|\langle y, \hat{e}^\star\rangle| \le \|y\|_2 \le \sqrt{\|y\|_2^2 + c_0^2}$,
-\begin{equation}
-\|\nabla_y J(y; y^\star)\|_2 \le \frac{1}{c_0} + \frac{\|y\|_2^2}{c_0(\|y\|_2^2 + c_0^2)} \le \frac{2}{c_0}.
-\end{equation}
-Hence $|J(\hat{y}_i; y^\star) - J(y_i^\star; y^\star)| \le \frac{2}{c_0}\|\Theta_t \phi_i - \Theta^\star \phi_i\|_2$.
+By triangle inequality and $|\langle y, \hat{e}^\star\rangle| \le \|y\|_2 \le \sqrt{\|y\|_2^2 + c_0^2}$, $\|\nabla_y J(y; y^\star)\|_2 \le \frac{1}{c_0} + \frac{\|y\|_2^2}{c_0(\|y\|_2^2 + c_0^2)} \le \frac{2}{c_0}$, so $|J(\hat{y}_i; y^\star) - J(y_i^\star; y^\star)| \le \frac{2}{c_0}\|\Theta_t \phi_i - \Theta^\star \phi_i\|_2$.
 
-Next, let $s_t(\phi) = \sqrt{\phi^\top V_t^{-1}\phi}$ and $c_{\min}=0.25 c_0$ ($L_J \le 2/c_{\min}$). With probability at least $1-\delta$, Theorem~\ref{thm:contraction} implies $|\langle \hat{e}^\star, (\Theta_t - \Theta^\star)\phi_i\rangle| \le \alpha_t s_t(\phi_i)$ and $\|(\Theta_t - \Theta^\star)\phi_i\|_2 \le \tilde{\alpha}_t s_t(\phi_i)$ with confidence width $\tilde{\alpha}_t = O\big(\sqrt{r d \ln(1 + tB/\delta)}\big)$. Fix round $t$ and let $S_t^\star = \arg\max_{S \subseteq \mathcal{U}_t,\, |S|=B} \sum_{j \in S} J(\Theta^\star \phi_j; y^\star)$ denote an optimal size-$B$ remaining batch inside $\mathcal{U}_t$. Because $|S_t^\star|=B$ while only $b-1$ items $S_{t,b-1}$ have been selected prior to greedy step $b \in \{1,\dots,B\}$, the pigeonhole principle ensures a distinct-element bijection $\pi_t: \{1,\dots,B\} \to S_t^\star$ with $\pi_t(b) \in \mathcal{U}_t \setminus S_{t,b-1}$ available at step $b$. On the high-probability good event $\mathcal{E}_\delta$, the UCB score satisfies $u_{\mathrm{ctrl}}(i) + \lambda_t \Delta I_{t,b}(i) \ge J(\Theta^\star \phi_i; y^\star) + \text{const}$ up to shifted constant, where $\Delta I_{t,b}(i) = \frac{1}{2}\ln(1 + \sigma_{\mathrm{eig}}^{-2} \phi_i^\top V_{t,b-1}^{-1}\phi_i) \ge 0$ is the marginal log-determinant information gain. Because greedy selection chooses $i_{t,b} = \arg\max_{i \in \mathcal{U}_t \setminus S_{t,b-1}} [u_{\mathrm{ctrl}}(i) + \lambda_t \Delta I_{t,b}(i)]$ while $\Delta I_{t,b}(\pi_t(b)) \ge 0$, instantaneous remaining-pool regret satisfies
+Let $s_t(\phi) = \sqrt{\phi^\top V_t^{-1}\phi}$ and $c_{\min}=0.25 c_0$ ($L_J \le 2/c_{\min}$). With probability at least $1-\delta$, Theorem~\ref{thm:contraction} implies $\|(\Theta_t - \Theta^\star)\phi_i\|_2 \le \tilde{\alpha}_t s_t(\phi_i)$ with confidence width $\tilde{\alpha}_t = O\big(\sqrt{r d \ln(1 + tB/\delta)}\big)$. At greedy step $b$ of round $t$, let $S_{t,b-1}$ be the $b-1$ items already added in $S_t$, let $\bar{u}_t = \min_{j \in \mathcal{U}_t}\tilde{u}_{\mathrm{ctrl}}(j)$ denote the round-wise shift in \eqref{eq:uctrl}, and consider any available candidate $j \in \mathcal{U}_t \setminus S_{t,b-1}$. Because adding constant $-\bar{u}_t$ cancels identically across $u_{\mathrm{ctrl}}(j) - u_{\mathrm{ctrl}}(i_{t,b}) = \tilde{u}_{\mathrm{ctrl}}(j) - \tilde{u}_{\mathrm{ctrl}}(i_{t,b})$, greedy choice $i_{t,b} = \arg\max_{i \in \mathcal{U}_t \setminus S_{t,b-1}}[u_{\mathrm{ctrl}}(i) + \lambda_t \Delta I_{t,b}(i)]$ alongside $\Delta I_{t,b}(j) \ge 0$ and the UCB event gives
+\begin{equation}
+J(\Theta^\star \phi_j; y^\star) - J(\Theta^\star \phi_{i_{t,b}}; y^\star) \le \frac{4\tilde{\alpha}_t}{c_{\min}} s_t(\phi_{i_{t,b}}) + \lambda_t \Delta I_{t,b}(i_{t,b}).
+\label{eq:step_reg}
+\end{equation}
+For remaining-pool regret $R_T$, since $|S_t^\star|=B$ inside $\mathcal{U}_t$ and $|S_{t,b-1}|=b-1$, pigeonholing yields a distinct-element bijection $\pi_t(b) \in S_t^\star \setminus S_{t,b-1}$ at every step $b$. Similarly, for global no-replacement top-$TB$ regret $R_T^{\mathrm{nr}}$ against $S_{\mathrm{top}}$ ($|S_{\mathrm{top}}|=TB$), every element $j^\star \in S_{\mathrm{top}} \setminus S_{\mathrm{all}}$ remains unqueried in $\mathcal{U}_t \setminus S_{t,b-1}$ throughout all $T$ rounds, so any bijection $\pi_{\mathrm{nr}}: S_{\mathrm{all}} \setminus S_{\mathrm{top}} \to S_{\mathrm{top}} \setminus S_{\mathrm{all}}$ satisfies \eqref{eq:step_reg} at the step $(t,b)$ where $i_{t,b} \in S_{\mathrm{all}} \setminus S_{\mathrm{top}}$ is selected.
+
+To bound the batched potential sum $\sum_{t=1}^T \sum_{b=1}^B s_t(\phi_{i_{t,b}})^2$, note that for any symmetric matrices $A \succeq B \succ 0$, $\mathrm{tr}(A^{-1}(A - B)) = \sum_m (1 - \lambda_m(A^{-1/2}BA^{-1/2})) \le \ln\frac{\det A}{\det B}$. Taking $A = V_{t+1} = V_t + \sigma^{-2}\Phi_{S_t}^\top \Phi_{S_t}$ and $B = V_t$, we have $V_{t+1} \preceq \big(1 + \frac{B L_\phi^2}{\sigma^2 p_0}\big)V_t$ because $V_t \succeq p_0 I_r$ and $\Phi_{S_t}^\top \Phi_{S_t} \preceq B L_\phi^2 I_r$. Thus $V_t^{-1} \preceq \big(1 + \frac{B L_\phi^2}{\sigma^2 p_0}\big)V_{t+1}^{-1}$, giving
 \begin{equation}
 \begin{aligned}
-\Delta_{t,b} &= J(\Theta^\star \phi_{\pi_t(b)}; y^\star) - J(\Theta^\star \phi_{i_{t,b}}; y^\star) \\
-&\le \frac{4\tilde{\alpha}_t}{c_{\min}} s_t(\phi_{i_{t,b}}) + \lambda_t \Delta I_{t,b}(i_{t,b}).
+\sum_{t=1}^T \sum_{b=1}^B s_t(\phi_{i_{t,b}})^2 &\le \Big(1 + \frac{B L_\phi^2}{\sigma^2 p_0}\Big) \sum_{t=1}^T \sigma^2 \mathrm{tr}\!\big(V_{t+1}^{-1}(V_{t+1}-V_t)\big) \\
+&\le \sigma^2 \Big(1 + \frac{B L_\phi^2}{\sigma^2 p_0}\Big) \ln\frac{\det V_{T+1}}{\det V_0} \\
+&= O\!\left(\sigma^2 \Big(1 + \frac{B L_\phi^2}{\sigma^2 p_0}\Big) r \ln\!\left(1 + \frac{T B L_\phi^2}{\sigma^2 r p_0}\right)\right).
 \end{aligned}
+\label{eq:batched_ep}
 \end{equation}
-By Woodbury downdating inside round $t$, $V_{t,b-1}^{-1} \preceq V_t^{-1}$ and $\ln(1+x)\le x$ imply $\Delta I_{t,b}(i_{t,b}) \le \frac{1}{2\sigma_{\mathrm{eig}}^2} s_t(\phi_{i_{t,b}})^2$. Under finite batch size $B$ via the batched Abbasi-Yadkori Elliptical Potential Lemma \cite{abbasi2011improved},
-\begin{equation}
-\begin{aligned}
-\sum_{t=1}^T \sum_{b=1}^B s_t(\phi_{i_{t,b}})^2 &\le 2\sigma^2\Big(1 + \frac{B L_\phi^2}{\sigma^2 p_0}\Big)\ln\frac{\det V_{T+1}}{\det V_0} \\
-&= O\!\left(\sigma^2 r \ln\!\left(1 + \frac{T B L_\phi^2}{\sigma^2 r p_0}\right)\right).
-\end{aligned}
-\end{equation}
-Applying Cauchy--Schwarz to the UCB sum gives
-\begin{equation}
-\sum_{t=1}^T \sum_{b=1}^B \frac{4\tilde{\alpha}_t}{c_{\min}} s_t(\phi_{i_{t,b}}) = O\!\Bigg(\frac{1}{c_0}\sqrt{r d B T \ln\!\Big(1 + \frac{T B L_\phi^2}{r p_0}\Big)}\Bigg),
-\end{equation}
-while monotone contraction $\lambda_t \le \lambda_0$ directly bounds the EIG exploration cost logarithmically:
-\begin{equation}
-\begin{aligned}
-\sum_{t=1}^T \sum_{b=1}^B \lambda_t \Delta I_{t,b}(i_{t,b}) &\le \frac{\lambda_0}{2\sigma_{\mathrm{eig}}^2} \sum_{t=1}^T \sum_{b=1}^B s_t(\phi_{i_{t,b}})^2 \\
-&= O\!\left(\lambda_0 r \ln\!\left(1 + \frac{T B L_\phi^2}{\sigma^2 r p_0}\right)\right),
-\end{aligned}
-\end{equation}
-completing the $\tilde{O}(\sqrt{T})$ regret bound \eqref{eq:thm3_regret}.
+By Woodbury downdating inside round~$t$, $\Delta I_{t,b}(i_{t,b}) \le \frac{1}{2\sigma_{\mathrm{eig}}^2}\allowbreak s_t(\phi_{i_{t,b}})^2$. Thus $\sum_{t,b}\allowbreak \lambda_t \Delta I_{t,b}(i_{t,b})$ inherits the logarithmic bound in~\eqref{eq:thm3_regret} via $\lambda_t \le \lambda_0$, while Cauchy--Schwarz on $\sum_{t,b}\allowbreak \frac{4\tilde{\alpha}_t}{c_{\min}} s_t(\phi_{i_{t,b}})$ proves~\eqref{eq:thm3_regret}. Subtracting $R_T^{\mathrm{nr}} = \sum_{m=1}^{TB} J_{(m)}^\star - \sum_{i\in S_{\mathrm{all}}} J_i^\star$ from $R_T^{\mathrm{static}} = T B J_{(1)}^\star - \sum_{i\in S_{\mathrm{all}}} J_i^\star$ yields Remark~\ref{rem:regret_shift}.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:transfer} (Cross-Cell-Line Causal Transfer)}
@@ -541,7 +546,10 @@ Applying $\|A+B\|_F^2 \le 2\|A\|_F^2 + 2\|B\|_F^2$ and submultiplicativity $\|AB
 \end{proof}
 \endgroup
 
+\begingroup
+\sloppy
 \bibliographystyle{IEEEtran}
 \bibliography{references}
+\endgroup
 
 \end{document}

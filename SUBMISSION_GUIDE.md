@@ -2,7 +2,7 @@
 
 > **状态总览**：除作者个人实名与基金信息（以 `TODO(PERSONAL_INFO)` 标注）外，全套手稿、10 种子 A100 实测产物、开源仓库与多顶刊投稿附件均已**100% 就绪**：
 > - **公开代码仓**：[`https://github.com/dashitongzhi/Dual-Causal`](https://github.com/dashitongzhi/Dual-Causal)
-> - **14 页 `IEEEtran` 终稿 PDF**：[`Dual-Causal_Active_Intervention_Control_IEEE.pdf`](Dual-Causal_Active_Intervention_Control_IEEE.pdf)（与 `manuscript/main.pdf` 保持 SHA-256 一致，`0` Overfull / `0` 越界）
+> - **14 页 `IEEEtran` 终稿 PDF**：[`Dual-Causal_Active_Intervention_Control_IEEE.pdf`](Dual-Causal_Active_Intervention_Control_IEEE.pdf)（与 `manuscript/main.pdf` 保持 SHA-256 一致，`0` `Overfull \hbox` / `0` `Underfull \vbox 10000` / 严格全零日志告警）
 > - **Cover Letter 与元数据**：[`submission/COVER_LETTER_TPAMI.md`](submission/COVER_LETTER_TPAMI.md)、[`submission/DECLARATIONS_AND_METADATA.md`](submission/DECLARATIONS_AND_METADATA.md)
 > - **一键 Colab 复现 Notebook**：[`colab_dual_causal_benchmark.ipynb`](colab_dual_causal_benchmark.ipynb)
 
@@ -12,19 +12,19 @@
 
 在正式向投稿系统（ScholarOne Manuscripts / JMLR / Nature Springer）提交前，请检索并替换以下文件中的 `TODO(PERSONAL_INFO)` 占位符：
 
-1. [`manuscript/main.tex`](manuscript/main.tex)（第 36–43 行）：
+1. [`manuscript/main.tex`](manuscript/main.tex)（第 36–46 行）：
    - `\author{[Author Full Name]...}`：替换为真实署名。
    - `\thanks{...}`：填写单位、院系、城市/邮编、国家、真实联系邮箱、ORCID；如有基金资助填写基金号，否则删除资助句。
-   - `\markboth{...}{[Author Surname]: ...}`：如投 *IEEE TPAMI*，保留期刊名并替换 `[Author Surname]`；如改投 *JMLR* 或 *Nat. Comput. Sci.*，切换对应期刊官方模板。
+   - `\markboth{...}{[Author Surname]: ...}`：如投 *IEEE TPAMI*，保留期刊名并替换 `[Author Surname]`（如使用双面页眉）；如改投 *JMLR* 或 *Nat. Comput. Sci.*，切换对应期刊官方模板。
 2. [`submission/COVER_LETTER_TPAMI.md`](submission/COVER_LETTER_TPAMI.md)：填写真实通信作者姓名、职称、单位、邮箱及日期，按目标刊选用正文模板。
 3. [`submission/DECLARATIONS_AND_METADATA.md`](submission/DECLARATIONS_AND_METADATA.md)：补充作者 CRediT 贡献、资助信息与利益冲突确认。
 
 替换完成后，在项目根目录运行以下命令重编 PDF 并校验证据零误差：
 
 ```sh
-python -B src/make_assets.py
+PYTHONPATH=src python -W error -B src/make_assets.py
 cd manuscript && tectonic --keep-logs main.tex && cp main.pdf ../Dual-Causal_Active_Intervention_Control_IEEE.pdf && cd ..
-python -B tests/smoke_test.py && python -B src/verify_paper.py
+PYTHONPATH=src python -B tests/smoke_test.py && python -B src/verify_paper.py
 ```
 
 上传 ScholarOne（*IEEE TPAMI* / *TCYB* / *TNNLS*）的 LaTeX Source 包应包含：[`manuscript/main.tex`](manuscript/main.tex)、[`manuscript/references.bib`](manuscript/references.bib)、[`manuscript/figures/`](manuscript/figures/) 与 [`manuscript/tables/`](manuscript/tables/)。
@@ -35,8 +35,8 @@ python -B tests/smoke_test.py && python -B src/verify_paper.py
 
 | 优先级 | 目标期刊 | 适配度与核心卖点 | 模板 / 版面要求 | 初审与送审焦点 |
 |---|---|---|---|---|
-| **首选主冲 (1st)** | ***IEEE Transactions on Pattern Analysis and Machine Intelligence* (TPAMI)** | 完美契合“高维模式分析 + 在线因果结构发现 + 严格理论证明（Theorems 1–4）+ 百万级真实生物表型评估” | `IEEEtran` 双栏 Regular Paper（当前 **14 页**，直接可投；常规免费页上限 12 页，14 页需少量超页版面费，亦可按需精简附录至补充材料 PDF） | Highlight 四大贡献：Kronecker–Sylvester 循环 SCM、$(1-1/e)$ Woodbury 次模控制、`K562-GWPS` 全库全胜 7 基线（$q\le 1.44\times 10^{-4}$）与 `60.97 ms` / `47.3 MB` A100 扩展性 |
-| **同档理论顶刊 (2nd)** | ***Journal of Machine Learning Research* (JMLR)** | 极度看重完整的 Appendix 数学证明、清晰的算法 1、`Ablation` + `Sensitivity U-curve` 实证与完全开源可复现代码 | 需转为 `jmlr2e` 单栏模板（无严格 14 页限制，Theorem 3 对偶后悔与 Sylvester 闭式求解可充分展开） | 突出 Theorem 3 严格证明（剩余候选池鸽巢双射 + 批内 Elliptical Potential + 对数级 EIG 探索项）与默认 $\lambda_0=0.48$ 双队列严格凸 U 曲线极小值 |
+| **首选主冲 (1st)** | ***IEEE Transactions on Pattern Analysis and Machine Intelligence* (TPAMI)** | 完美契合“高维模式分析 + 在线因果结构发现 + 严格理论证明（Proposition 1 + Theorems 1–4 + Remark 1）+ 百万级真实生物表型与受控 SCM 压力评估” | `IEEEtran` 双栏 Regular Paper（当前 **14 页**，直接可投；常规免费页上限 12 页，14 页需少量超页版面费，亦可按需精简附录至补充材料 PDF） | Highlight 贡献：Kronecker–Sylvester 循环 SCM、Prop. 1 抗混淆 2SLS、$(1-1/e)$ Woodbury 次模控制、`K562-GWPS` 全胜 7 基线（$q\le 1.44\times 10^{-4}$）与 `60.97 ms` / `47.3 MB` A100 扩展性 |
+| **同档理论顶刊 (2nd)** | ***Journal of Machine Learning Research* (JMLR)** | 极度看重完整的 Appendix 数学证明（无交换假设 Sylvester 分解、AM--GM EB 漂移、批内 Elliptical Potential 引理、无放回/静态后悔注记）、清晰算法 1 与全开源复现 | 需转为 `jmlr2e` 单栏模板（无严格 14 页限制，Theorem 3 对偶后悔与 Sylvester 闭式求解可充分展开） | 突出 Prop. 1、Theorem 3 严格证明与默认 $\lambda_0=0.48$ 双队列严格凸 U 曲线极小值 |
 | **交叉学科旗舰 (3rd)** | ***Nature Computational Science*** | 高影响计算生物学闭环实验设计平台，覆盖 `3,046,757` 细胞、6 大真实 Perturb-seq 队列与无泄露基因靶点重现 | 需转为 Springer Nature LaTeX 模板（摘要严格 `<=150` 词，已备于 `DECLARATIONS_AND_METADATA.md`） | 强调零目标泄露生物先验、`HepG2-Ess` 核仁应激 `RPL18A`/`MCM6`、`Norman-Combo` `FOXA1+HOXB9` 及跨细胞系基因对齐重布线定律 |
 | **稳妥双刊备选 (4th)** | ***IEEE TCYB* / *IEEE TNNLS*** | 控制论、神经学习系统与闭环自适应控制核心顶刊 | 现有 `IEEEtran` **14 页**模板零改造成本 | 如若在 TPAMI 遇到偏重计算机视觉审稿池分流，可直接转投 *IEEE TNNLS* 或 *IEEE TCYB* |
 
@@ -59,4 +59,6 @@ python -B tests/smoke_test.py && python -B src/verify_paper.py
 3. **Q3（消融一致性）：`Abl-NoCyclic` 和 `Dual-Causal` 在部分队列接近，循环反馈是否冗余？**
    - **回复口径**：受限于主动筛查仅 $n_t \le 384$ 个样本且内部启用严格 4 折折外 SSE 安全门控（只在泛化误差严格下降时激活 $\alpha_w > 0$，保证闭环有界），模型有意识地避免在噪声主导时过拟合反馈环。即便如此，在 `RPE1-Ess` 上完整 `Dual-Causal` 仍取得 6 变体中最低后悔（`62.04`）与最高 Top-10 召回（`0.116`），且在 `Jurkat-Ess` 上显著提升样本外因果预测 Pearson $R$（`0.172 vs. 0.168`, $q=3.73\times 10^{-2}$）。
 4. **Q4（迁移理论匹配度）：为什么新版跨细胞系迁移中 `RPE1-Ess` 收益高于 `Jurkat-Ess` 和 `HepG2-Ess`？**
-   - **回复口径**：一旦将源/目标算子严格按**共同基因符号对齐并做在线尺度校准**（修复此前特征行不对齐导致的跨实验尺度混叠），共享基因归一化重布线距离给出严格单调排序：`RPE1-Ess`（$\Delta_{\mathrm{rew}}=1.002$，余弦 `0.498`）$<$ `Jurkat-Ess`（`1.158`，`0.330`）$<$ `HepG2-Ess`（`1.225`，`0.249`），冷启动第 1 轮收益随之精确单调排序（`+16.6%` $>$ `+11.3%` $>$ `-2.8%`），并与 Theorem 4 界定量吻合。
+   - **回复口径**：一旦将源/目标算子严格按**共同基因符号对齐并做在线尺度校准**（修复此前特征行不对齐导致的跨实验尺度混叠），共享基因归一化重布线距离给出严格单调排序：`RPE1-Ess`（$\Delta_{\mathrm{rew}}=1.002$，余弦 `0.498`）$<$ `Jurkat-Ess`（`1.158`，`0.330`）$<$ `HepG2-Ess`（`1.225`，`0.249`），冷启动第 1 轮收益随之精确单调排序（`+16.6%` $>$ `+11.3%` $>$ `-2.7%`），并与 Theorem 4 界定量吻合。
+5. **Q5（潜混淆与弱工具抗扰）：若存在未测潜混淆或强共线性弱工具，4 折 2SLS 为什么不会放大循环偏差或崩溃？**
+   - **回复口径**：主稿新增 **Proposition 1** 从折外零泄露正交与岭阻尼上界给出形式化保证，并在 `src/run_theory_stress_check.py`（`results/dual_causal_theory_stress.json`，Fig. 6(d)）通过 10 种子真值已知受控循环 SCM 压力测试验证：`4-fold 2SLS` 相比混淆循环 OLS 将 $B^\star$ 相对误差稳定降低 `12.9%–20.3%`（$p=9.77\times 10^{-4}$）、在反事实 $\mathrm{do}(y_S=0)$ 干预上优于混淆 OLS 与无环 `DCD-FG`（$p \le 1.37\times 10^{-2}$），弱工具（$\kappa_{\mathrm{inst}}=0.10$）下将 $W^\star$ 误差比无正则 2SLS 降低 `-26.7%`（$p=9.77\times 10^{-4}$）。

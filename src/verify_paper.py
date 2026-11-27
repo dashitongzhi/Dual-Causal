@@ -110,6 +110,29 @@ def verify() -> None:
                 if f"{dc_mu:.2f}" not in combined_tex:
                     failures.append(f"Dual-Causal cum_regret {dc_mu:.2f} for {cname} missing in tables/text")
 
+        stress_path = res_path.parent / "dual_causal_theory_stress.json"
+        if not stress_path.exists():
+            failures.append(f"Missing controlled cyclic-SCM stress JSON: {stress_path}")
+        else:
+            stress = json.loads(stress_path.read_text(encoding="utf-8"))
+            if int(stress.get("environment", {}).get("n_seeds", 0)) < 10:
+                failures.append("Controlled cyclic-SCM stress suite must have n_seeds >= 10")
+            conf_025 = next((r for r in stress.get("confounding_sweep", []) if abs(float(r["sigma_xi"]) - 0.25) < 1e-6), None)
+            wk_rows = stress.get("weak_instrument_sweep") or stress.get("weak_instrument_scaling") or []
+            hz_rows = stress.get("horizon_scaling") or stress.get("horizon_sweep") or []
+            hz_04 = next((r for r in hz_rows if round(float(r["T"])) == 4), None)
+            hz_24 = next((r for r in hz_rows if round(float(r["T"])) == 24), None)
+            for label, val, fmt in (
+                ("stress conf 0.25 dc_b_rel", conf_025["dc_b_rel_mean"] if conf_025 else None, "{:.3f}"),
+                ("stress conf 0.25 ols_b_rel", conf_025["ols_b_rel_mean"] if conf_025 else None, "{:.3f}"),
+                ("stress weak min dc_w_rel", min(r["dc_w_rel_mean"] for r in wk_rows) if wk_rows else None, "{:.3f}"),
+                ("stress weak max dc_w_rel", max(r["dc_w_rel_mean"] for r in wk_rows) if wk_rows else None, "{:.3f}"),
+                ("stress horizon T=4 pq_regret", hz_04["per_query_regret_mean"] if hz_04 else None, "{:.4f}"),
+                ("stress horizon T=24 pq_regret", hz_24["per_query_regret_mean"] if hz_24 else None, "{:.4f}"),
+            ):
+                if val is None or fmt.format(float(val)) not in tex_src:
+                    failures.append(f"Controlled SCM metric {label} missing or mismatched in main.tex")
+
     # 3b. Privacy scrub & public repo / submission completeness checks
     forbidden_tokens = ("Hu" + "go", "/Users/" + "kral")
     self_path = Path(__file__).resolve()
@@ -177,13 +200,17 @@ def verify() -> None:
                 failures.append(f"Page count {pages} outside required IEEEtran Regular Paper range [12, 14]")
 
         overfulls = re.findall(r"Overfull \\hbox \((\d+\.\d+)pt too wide\)", log_txt)
-        bad_overfull = [float(x) for x in overfulls if float(x) > 1.0]
+        bad_overfull = [float(x) for x in overfulls if float(x) > 0.0]
         if bad_overfull:
-            failures.append(f"Overfull \\hbox > 1.0pt detected: {bad_overfull}")
+            failures.append(f"Overfull \\hbox > 0.0pt detected: {bad_overfull}")
 
-        underfull_10k = len(re.findall(r"Underfull \\hbox \(badness 10000\)", log_txt))
-        if underfull_10k > 0:
-            failures.append(f"Detected {underfull_10k} Underfull \\hbox (badness 10000) lines")
+        underfull_vbox_10k = len(re.findall(r"Underfull \\vbox \(badness 10000\)", log_txt))
+        if underfull_vbox_10k > 0:
+            failures.append(f"Detected {underfull_vbox_10k} Underfull \\vbox (badness 10000) warnings")
+
+        bad_underfull_hbox = [int(b) for b in re.findall(r"Underfull \\hbox \(badness (\d+)\)", log_txt) if int(b) >= 3000]
+        if bad_underfull_hbox:
+            failures.append(f"Detected Underfull \\hbox (badness >= 3000): {bad_underfull_hbox}")
 
         if "There were undefined citations" in log_txt or "There were undefined references" in log_txt:
             failures.append("Undefined references or citations reported in main.log")
